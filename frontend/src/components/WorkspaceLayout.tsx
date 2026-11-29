@@ -16,6 +16,7 @@ import {
   X,
 } from "lucide-react";
 import { useAuthStore } from "@/store/auth-store";
+import VoiceAssistant from "@/components/voice/VoiceAssistant";
 
 const navigation = [
   { label: "Dashboard", href: "/", icon: LayoutDashboard },
@@ -216,6 +217,9 @@ export default function WorkspaceLayout({ children }: WorkspaceLayoutProps) {
             {children}
           </div>
         </main>
+
+        {/* NEXORA Voice Agent */}
+        <VoiceAssistant />
       </div>
     </div>
   );

@@ -26,7 +26,7 @@ class LLMService:
         self.api_key = os.getenv("GEMINI_API_KEY")
         self.model = os.getenv(
             "GEMINI_MODEL",
-            "gemini-3.8-flash",
+            "gemini-3.1-flash-lite",
         )
         self.client: genai.Client | None = None
 

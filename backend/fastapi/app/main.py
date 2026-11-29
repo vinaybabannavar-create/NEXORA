@@ -19,6 +19,10 @@ from app.api.routes.rag import (
     router as rag_router,
 )
 
+from app.api.routes.voice_agent import (
+    router as voice_agent_router,
+)
+
 
 class Settings(BaseSettings):
     app_name: str = "NEXORA AI Service"
@@ -42,6 +46,8 @@ app.add_middleware(
     allow_origins=[
         "http://localhost:3000",
         "http://127.0.0.1:3000",
+        "http://localhost:8000",
+        "http://127.0.0.1:8000",
     ],
     allow_credentials=True,
     allow_methods=["*"],
@@ -91,5 +97,10 @@ app.include_router(
 
 app.include_router(
     rag_router,
+    prefix="/api/v1/ai",
+)
+
+app.include_router(
+    voice_agent_router,
     prefix="/api/v1/ai",
 )

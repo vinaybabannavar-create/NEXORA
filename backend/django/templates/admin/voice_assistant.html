@@ -1,0 +1,1120 @@
+{% load nexora_admin_tags %}
+{% get_user_jwt_token as admin_jwt_token %}
+
+<!-- ============================================================
+     NEXORA Enterprise Voice Assistant for Django Admin
+     ============================================================ -->
+
+<!-- Floating Action Button (FAB) -->
+<div id="va-fab-container" class="va-fab-wrapper">
+  <button
+    id="va-toggle-btn"
+    type="button"
+    class="va-fab"
+    aria-label="Toggle NEXORA Voice Assistant"
+    title="NEXORA Voice Assistant"
+  >
+    <div id="va-fab-mic-icon" class="va-icon-box">
+      <!-- Microphone SVG -->
+      <svg class="va-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+        <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+        <line x1="12" x2="12" y1="19" y2="22"/>
+      </svg>
+    </div>
+    <div id="va-fab-close-icon" class="va-icon-box" style="display: none;">
+      <!-- Sparkles / Close SVG -->
+      <svg class="va-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>
+      </svg>
+    </div>
+    <span class="va-ping-beacon">
+      <span class="va-ping-ring"></span>
+      <span class="va-ping-dot"></span>
+    </span>
+  </button>
+</div>
+
+<!-- Expandable Voice Assistant Modal Panel -->
+<div id="va-panel" class="va-panel-container" role="dialog" aria-label="NEXORA Voice Assistant" style="display: none;">
+  <!-- Header -->
+  <div class="va-header">
+    <div class="va-brand">
+      <div class="va-sparkle-badge">
+        <svg class="va-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/>
+        </svg>
+      </div>
+      <div>
+        <div class="va-title-row">
+          <span class="va-app-title">NEXORA Voice</span>
+          <span id="va-status-dot" class="va-status-dot ready"></span>
+        </div>
+        <p id="va-status-text" class="va-status-sub">Active & Ready</p>
+      </div>
+    </div>
+
+    <!-- Header Tools -->
+    <div class="va-header-actions">
+      <!-- Mute Toggle -->
+      <button id="va-btn-mute" type="button" class="va-btn-icon" title="Mute/Unmute Speech Output">
+        <svg id="va-vol-on" class="va-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+        </svg>
+        <svg id="va-vol-off" class="va-svg-sm" style="display:none;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+          <line x1="22" x2="16" y1="9" y2="15"/>
+          <line x1="16" x2="22" y1="9" y2="15"/>
+        </svg>
+      </button>
+
+      <!-- Clear Chat -->
+      <button id="va-btn-clear" type="button" class="va-btn-icon" title="Clear Chat History">
+        <svg class="va-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 6h18"/>
+          <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/>
+          <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/>
+        </svg>
+      </button>
+
+      <!-- Close Panel -->
+      <button id="va-btn-close" type="button" class="va-btn-icon" title="Close Voice Assistant">
+        <svg class="va-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="18" x2="6" y1="6" y2="18"/>
+          <line x1="6" x2="18" y1="6" y2="18"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <!-- Waveform Bar -->
+  <div class="va-waveform-banner">
+    <div class="va-waveform-bars">
+      <span class="va-bar"></span>
+      <span class="va-bar"></span>
+      <span class="va-bar"></span>
+      <span class="va-bar"></span>
+      <span class="va-bar"></span>
+    </div>
+    <div class="va-waveform-ctrls">
+      <button id="va-btn-stop-speak" type="button" class="va-stop-speaking-btn" style="display:none;">
+        Stop Speaking
+      </button>
+      <label class="va-autogreet-label">
+        <input id="va-chk-autogreet" type="checkbox" checked />
+        Auto-greet
+      </label>
+    </div>
+  </div>
+
+  <!-- Error Alert Banner -->
+  <div id="va-error-box" class="va-error-alert" style="display:none;"></div>
+
+  <!-- Chat Messages Container -->
+  <div id="va-messages-container" class="va-messages-scroll">
+    <!-- Messages injected dynamically by JavaScript -->
+  </div>
+
+  <!-- Live Speech Hearing Bubble -->
+  <div id="va-live-bubble" class="va-live-transcript" style="display:none;">
+    <span class="va-hearing-label">Hearing voice:</span>
+    <span id="va-live-transcript-text"></span>
+  </div>
+
+  <!-- Thinking Indicator -->
+  <div id="va-thinking-indicator" class="va-thinking" style="display:none;">
+    <div class="va-spinner"></div>
+    <span>Analyzing with Gemini...</span>
+  </div>
+
+  <!-- Bottom Input Bar -->
+  <div class="va-footer">
+    <form id="va-chat-form" class="va-input-form" onsubmit="event.preventDefault(); window.NEXORA_VOICE.handleSubmit();">
+      <!-- Mic Button -->
+      <button id="va-btn-mic" type="button" class="va-mic-btn" title="Click to Speak" aria-label="Microphone">
+        <svg id="va-mic-icon-svg" class="va-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+          <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+          <line x1="12" x2="12" y1="19" y2="22"/>
+        </svg>
+      </button>
+
+      <!-- Text Input -->
+      <input
+        id="va-text-input"
+        type="text"
+        class="va-text-field"
+        placeholder="Ask or speak command..."
+        autocomplete="off"
+      />
+
+      <!-- Send Button -->
+      <button id="va-btn-send" type="submit" class="va-send-btn" title="Send Message">
+        <svg class="va-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <line x1="22" x2="11" y1="2" y2="13"/>
+          <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+        </svg>
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- ============================================================
+     Styles for NEXORA Voice Assistant
+     ============================================================ -->
+<style>
+/* Reset & Scope */
+.va-fab-wrapper, .va-panel-container, .va-panel-container * {
+  box-sizing: border-box;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* FAB Styling */
+.va-fab-wrapper {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 999999;
+}
+.va-fab {
+  position: relative;
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  background: #0f172a;
+  border: 1px solid rgba(6, 182, 212, 0.4);
+  color: #06b6d4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.7), 0 8px 10px -6px rgba(6, 182, 212, 0.2);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  outline: none;
+}
+.va-fab:hover {
+  transform: scale(1.06);
+  background: #1e293b;
+  border-color: #06b6d4;
+  box-shadow: 0 15px 30px -5px rgba(0, 0, 0, 0.8), 0 0 15px rgba(6, 182, 212, 0.4);
+}
+.va-fab.listening {
+  background: #ef4444 !important;
+  color: #ffffff !important;
+  border-color: #f87171 !important;
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.6) !important;
+  animation: va-pulse-red 1.5s infinite;
+}
+.va-fab.speaking {
+  background: #9333ea !important;
+  color: #ffffff !important;
+  border-color: #c084fc !important;
+  box-shadow: 0 0 20px rgba(147, 51, 234, 0.6) !important;
+  animation: va-pulse-purple 1.5s infinite;
+}
+.va-fab.open {
+  background: #06b6d4;
+  color: #020617;
+  border-color: #22d3ee;
+  transform: rotate(90deg);
+}
+.va-icon-box {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.va-svg {
+  width: 24px;
+  height: 24px;
+}
+.va-svg-sm {
+  width: 17px;
+  height: 17px;
+}
+.va-ping-beacon {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  display: flex;
+  height: 14px;
+  width: 14px;
+}
+.va-ping-ring {
+  position: absolute;
+  display: inline-flex;
+  height: 100%;
+  width: 100%;
+  border-radius: 9999px;
+  background-color: #22d3ee;
+  opacity: 0.75;
+  animation: va-ping 1.5s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+.va-ping-dot {
+  position: relative;
+  display: inline-flex;
+  border-radius: 9999px;
+  height: 14px;
+  width: 14px;
+  background-color: #06b6d4;
+}
+
+/* Modal Panel */
+.va-panel-container {
+  position: fixed;
+  bottom: 92px;
+  right: 24px;
+  width: 395px;
+  max-width: calc(100vw - 32px);
+  height: 590px;
+  max-height: calc(100vh - 110px);
+  background: rgba(15, 23, 42, 0.96);
+  border: 1px solid rgba(51, 65, 85, 0.8);
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  z-index: 999999;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 25px rgba(6, 182, 212, 0.15);
+  backdrop-filter: blur(16px);
+  overflow: hidden;
+  animation: va-fade-up 0.25s ease-out;
+}
+
+/* Header */
+.va-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 18px;
+  border-bottom: 1px solid rgba(51, 65, 85, 0.6);
+  background: rgba(10, 15, 29, 0.7);
+}
+.va-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.va-sparkle-badge {
+  width: 32px;
+  height: 32px;
+  background: rgba(6, 182, 212, 0.12);
+  border: 1px solid rgba(6, 182, 212, 0.3);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #22d3ee;
+}
+.va-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.va-app-title {
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+.va-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #34d399;
+}
+.va-status-dot.ready { background: #34d399; }
+.va-status-dot.listening { background: #06b6d4; animation: va-blink 1s infinite; }
+.va-status-dot.speaking { background: #c084fc; animation: va-blink 1s infinite; }
+.va-status-dot.thinking { background: #f59e0b; animation: va-spin 1s linear infinite; }
+.va-status-sub {
+  margin: 0;
+  font-size: 11px;
+  color: #94a3b8;
+}
+.va-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.va-btn-icon {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  padding: 6px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+}
+.va-btn-icon:hover {
+  background: #1e293b;
+  color: #f8fafc;
+}
+
+/* Waveform Banner */
+.va-waveform-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 16px;
+  background: rgba(2, 6, 23, 0.5);
+  border-bottom: 1px solid rgba(51, 65, 85, 0.4);
+}
+.va-waveform-bars {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  height: 18px;
+}
+.va-bar {
+  width: 3px;
+  height: 6px;
+  background: #334155;
+  border-radius: 4px;
+  transition: height 0.2s;
+}
+.va-waveform-bars.active .va-bar {
+  background: #06b6d4;
+  animation: va-wave 0.8s ease-in-out infinite alternate;
+}
+.va-waveform-bars.active .va-bar:nth-child(2) { animation-delay: 0.15s; }
+.va-waveform-bars.active .va-bar:nth-child(3) { animation-delay: 0.3s; }
+.va-waveform-bars.active .va-bar:nth-child(4) { animation-delay: 0.45s; }
+.va-waveform-bars.active .va-bar:nth-child(5) { animation-delay: 0.6s; }
+
+.va-waveform-ctrls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.va-stop-speaking-btn {
+  background: rgba(147, 51, 234, 0.2);
+  border: 1px solid rgba(147, 51, 234, 0.4);
+  color: #d8b4fe;
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+.va-stop-speaking-btn:hover {
+  background: rgba(147, 51, 234, 0.35);
+}
+.va-autogreet-label {
+  font-size: 11px;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  user-select: none;
+}
+.va-autogreet-label input {
+  cursor: pointer;
+  accent-color: #06b6d4;
+}
+
+/* Error Banner */
+.va-error-alert {
+  margin: 10px 14px 0;
+  padding: 8px 12px;
+  background: rgba(153, 27, 27, 0.3);
+  border: 1px solid rgba(239, 68, 68, 0.4);
+  border-radius: 8px;
+  color: #fca5a5;
+  font-size: 12px;
+}
+
+/* Messages Area */
+.va-messages-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.va-msg-row {
+  display: flex;
+  flex-direction: column;
+  max-width: 86%;
+}
+.va-msg-row.user {
+  align-self: flex-end;
+  align-items: flex-end;
+}
+.va-msg-row.agent {
+  align-self: flex-start;
+  align-items: flex-start;
+}
+.va-bubble {
+  padding: 10px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  border-radius: 16px;
+  word-break: break-word;
+}
+.va-msg-row.user .va-bubble {
+  background: #0891b2;
+  color: #ffffff;
+  border-bottom-right-radius: 4px;
+}
+.va-msg-row.agent .va-bubble {
+  background: rgba(30, 41, 59, 0.9);
+  color: #e2e8f0;
+  border: 1px solid rgba(51, 65, 85, 0.6);
+  border-bottom-left-radius: 4px;
+}
+.va-msg-time {
+  margin-top: 3px;
+  font-size: 10px;
+  color: #64748b;
+  padding: 0 4px;
+}
+
+/* Action Button inside agent bubble */
+.va-action-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 8px;
+  padding: 5px 12px;
+  border-radius: 8px;
+  background: rgba(6, 182, 212, 0.15);
+  border: 1px solid rgba(6, 182, 212, 0.4);
+  color: #22d3ee;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+  transition: all 0.2s;
+}
+.va-action-btn:hover {
+  background: rgba(6, 182, 212, 0.3);
+  color: #ffffff;
+}
+
+/* Live Hearing & Thinking */
+.va-live-transcript {
+  margin: 0 14px 6px;
+  padding: 8px 12px;
+  background: rgba(8, 47, 73, 0.6);
+  border: 1px solid rgba(6, 182, 212, 0.4);
+  border-radius: 12px;
+  font-size: 12px;
+  font-style: italic;
+  color: #a5f3fc;
+  align-self: flex-end;
+  max-width: 86%;
+}
+.va-hearing-label {
+  display: block;
+  font-style: normal;
+  font-size: 10px;
+  font-weight: 700;
+  color: #22d3ee;
+  margin-bottom: 2px;
+}
+.va-thinking {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 16px 8px;
+  font-size: 12px;
+  color: #c084fc;
+}
+.va-spinner {
+  width: 13px;
+  height: 13px;
+  border: 2px solid rgba(192, 132, 252, 0.2);
+  border-top-color: #c084fc;
+  border-radius: 50%;
+  animation: va-spin 0.8s linear infinite;
+}
+
+/* Bottom Controls */
+.va-footer {
+  padding: 12px;
+  background: rgba(10, 15, 29, 0.8);
+  border-top: 1px solid rgba(51, 65, 85, 0.6);
+}
+.va-input-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.va-mic-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #06b6d4;
+  color: #020617;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.va-mic-btn:hover {
+  background: #22d3ee;
+}
+.va-mic-btn.active {
+  background: #ef4444;
+  color: #ffffff;
+  animation: va-bounce 1s infinite alternate;
+}
+.va-text-field {
+  flex: 1;
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 9px 12px;
+  font-size: 13px;
+  color: #ffffff;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.va-text-field:focus {
+  border-color: #06b6d4;
+}
+.va-text-field::placeholder {
+  color: #64748b;
+}
+.va-send-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: #1e293b;
+  border: 1px solid #334155;
+  color: #94a3b8;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+.va-send-btn:hover {
+  background: #334155;
+  color: #ffffff;
+}
+
+/* Keyframes */
+@keyframes va-fade-up {
+  from { opacity: 0; transform: translateY(16px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes va-ping {
+  75%, 100% { transform: scale(2); opacity: 0; }
+}
+@keyframes va-pulse-red {
+  0%, 100% { box-shadow: 0 0 10px rgba(239, 68, 68, 0.5); }
+  50% { box-shadow: 0 0 24px rgba(239, 68, 68, 0.9); }
+}
+@keyframes va-pulse-purple {
+  0%, 100% { box-shadow: 0 0 10px rgba(147, 51, 234, 0.5); }
+  50% { box-shadow: 0 0 24px rgba(147, 51, 234, 0.9); }
+}
+@keyframes va-wave {
+  0% { height: 4px; }
+  100% { height: 16px; }
+}
+@keyframes va-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes va-blink {
+  50% { opacity: 0.3; }
+}
+@keyframes va-bounce {
+  from { transform: translateY(0); }
+  to { transform: translateY(-4px); }
+}
+</style>
+
+<!-- ============================================================
+     Client Logic for NEXORA Voice Assistant
+     ============================================================ -->
+<script>
+(function() {
+  if (window.NEXORA_VOICE_LOADED) return;
+  window.NEXORA_VOICE_LOADED = true;
+
+  const AI_ENDPOINT = "http://127.0.0.1:8001/api/v1/ai/voice/command";
+  const WELCOME_ENDPOINT = "http://127.0.0.1:8001/api/v1/ai/voice/welcome";
+  const ADMIN_JWT = "{{ admin_jwt_token|escapejs }}";
+
+  const ADMIN_ROUTES = {
+    "employees": "/admin/nexora_api/employee/",
+    "employee": "/admin/nexora_api/employee/",
+    "customers": "/admin/nexora_api/customer/",
+    "clients": "/admin/nexora_api/customer/",
+    "departments": "/admin/nexora_api/department/",
+    "projects": "/admin/nexora_api/project/",
+    "support": "/admin/nexora_api/supportticket/",
+    "tickets": "/admin/nexora_api/supportticket/",
+    "users": "/admin/nexora_accounts/user/",
+    "dashboard": "/admin/",
+    "home": "/admin/"
+  };
+
+  // State
+  let isOpen = false;
+  let isListening = false;
+  let isSpeaking = false;
+  let isMuted = localStorage.getItem("nx_voice_muted") === "true";
+  let autoGreet = localStorage.getItem("nx_voice_autogreet") !== "false";
+  let messages = [];
+  let currentUtterance = null;
+  let recognition = null;
+  let autoSendTimer = null;
+  let isSubmitting = false;
+
+  // Session ID in sessionStorage
+  let sessionId = sessionStorage.getItem("nexora_admin_voice_sess");
+  if (!sessionId) {
+    sessionId = "adm-sess-" + Math.random().toString(36).substring(2, 9);
+    sessionStorage.setItem("nexora_admin_voice_sess", sessionId);
+  }
+
+  // DOM Elements
+  const fab = document.getElementById("va-toggle-btn");
+  const fabMic = document.getElementById("va-fab-mic-icon");
+  const fabClose = document.getElementById("va-fab-close-icon");
+  const panel = document.getElementById("va-panel");
+  const statusDot = document.getElementById("va-status-dot");
+  const statusText = document.getElementById("va-status-text");
+  const messagesBox = document.getElementById("va-messages-container");
+  const liveBubble = document.getElementById("va-live-bubble");
+  const liveText = document.getElementById("va-live-transcript-text");
+  const thinkingBox = document.getElementById("va-thinking-indicator");
+  const errorBox = document.getElementById("va-error-box");
+  const inputField = document.getElementById("va-text-input");
+  const micBtn = document.getElementById("va-btn-mic");
+  const muteBtn = document.getElementById("va-btn-mute");
+  const volOn = document.getElementById("va-vol-on");
+  const volOff = document.getElementById("va-vol-off");
+  const clearBtn = document.getElementById("va-btn-clear");
+  const closeBtn = document.getElementById("va-btn-close");
+  const stopSpeakBtn = document.getElementById("va-btn-stop-speak");
+  const autoGreetChk = document.getElementById("va-chk-autogreet");
+  const waveformBars = document.querySelector(".va-waveform-bars");
+
+  // Initialize Mute Button state
+  updateMuteUI();
+  autoGreetChk.checked = autoGreet;
+
+  // Setup Web Speech Recognition
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (SpeechRec) {
+    recognition = new SpeechRec();
+    recognition.continuous = false;
+    recognition.interimResults = true;
+    recognition.lang = "en-US";
+
+    recognition.onstart = function() {
+      isListening = true;
+      setStatus("listening", "Listening...");
+      hideError();
+    };
+
+    recognition.onresult = function(event) {
+      let fullTranscript = "";
+      for (let i = 0; i < event.results.length; i++) {
+        fullTranscript += event.results[i][0].transcript;
+      }
+      const trimmed = fullTranscript.trim();
+      inputField.value = trimmed;
+
+      if (trimmed) {
+        liveBubble.style.display = "block";
+        liveText.innerText = `"${trimmed}"`;
+      }
+
+      const lastResult = event.results[event.results.length - 1];
+      if (lastResult.isFinal && trimmed) {
+        if (autoSendTimer) clearTimeout(autoSendTimer);
+        // Debounce 1.4s allowing user review/edit before automated sending
+        autoSendTimer = setTimeout(function() {
+          sendMessage(trimmed);
+        }, 1400);
+      }
+    };
+
+    recognition.onerror = function(event) {
+      console.warn("SpeechRec error:", event.error);
+      if (event.error === "not-allowed") {
+        showError("Microphone access was denied. Please allow microphone permissions in your browser.");
+      } else if (event.error !== "no-speech") {
+        showError(`Voice input error: ${event.error}`);
+      }
+      stopListening();
+    };
+
+    recognition.onend = function() {
+      stopListening();
+    };
+  }
+
+  // Cancel auto-send debounce when typing
+  inputField.addEventListener("input", function() {
+    if (autoSendTimer) {
+      clearTimeout(autoSendTimer);
+      autoSendTimer = null;
+    }
+  });
+  inputField.addEventListener("focus", function() {
+    if (autoSendTimer) {
+      clearTimeout(autoSendTimer);
+      autoSendTimer = null;
+    }
+  });
+
+  // UI State Helpers
+  function setStatus(state, text) {
+    statusDot.className = "va-status-dot " + state;
+    statusText.innerText = text;
+    fab.className = "va-fab " + (isOpen ? "open " : "") + (state === "listening" ? "listening " : "") + (state === "speaking" ? "speaking " : "");
+    if (state === "listening" || state === "speaking") {
+      waveformBars.classList.add("active");
+    } else {
+      waveformBars.classList.remove("active");
+    }
+    stopSpeakBtn.style.display = (state === "speaking") ? "block" : "none";
+    if (micBtn) {
+      if (state === "listening") micBtn.classList.add("active");
+      else micBtn.classList.remove("active");
+    }
+  }
+
+  function showError(msg) {
+    errorBox.innerText = msg;
+    errorBox.style.display = "block";
+  }
+
+  function hideError() {
+    errorBox.style.display = "none";
+  }
+
+  function toggleOpen() {
+    isOpen = !isOpen;
+    panel.style.display = isOpen ? "flex" : "none";
+    fabMic.style.display = isOpen ? "none" : "flex";
+    fabClose.style.display = isOpen ? "flex" : "none";
+    fab.classList.toggle("open", isOpen);
+    if (isOpen) {
+      messagesBox.scrollTop = messagesBox.scrollHeight;
+      inputField.focus();
+    }
+  }
+
+  function toggleListening() {
+    if (!SpeechRec) {
+      showError("Speech recognition is not supported in this browser. You can type commands directly.");
+      if (!isOpen) toggleOpen();
+      return;
+    }
+    if (isListening) {
+      if (recognition) recognition.stop();
+      stopListening();
+    } else {
+      stopSpeaking();
+      try {
+        recognition.start();
+        if (!isOpen) toggleOpen();
+      } catch (e) {
+        console.warn("Could not start recognition:", e);
+      }
+    }
+  }
+
+  function stopListening() {
+    isListening = false;
+    liveBubble.style.display = "none";
+    if (!isSpeaking) {
+      setStatus("ready", "Active & Ready");
+    }
+  }
+
+  function stopSpeaking() {
+    if (window.speechSynthesis) {
+      window.speechSynthesis.cancel();
+    }
+    isSpeaking = false;
+    stopSpeakBtn.style.display = "none";
+    if (!isListening) {
+      setStatus("ready", "Active & Ready");
+    }
+  }
+
+  function speakText(rawText) {
+    if (isMuted || !window.speechSynthesis) return;
+    stopSpeaking();
+
+    // Clean text: strip markdown code blocks, JSON, bullets
+    let text = rawText
+      .replace(/```(?:json)?[\s\S]*?```/gi, "")
+      .replace(/`([^`]+)`/g, "$1")
+      .replace(/\{"tool"[\s\S]*?\}/gi, "")
+      .replace(/https?:\/\/\S+/g, "")
+      .replace(/[*#_~]/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+
+    if (!text) return;
+
+    if (window.speechSynthesis.paused) {
+      window.speechSynthesis.resume();
+    }
+
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.rate = 1.0;
+    utter.pitch = 1.0;
+
+    // Pick best voice
+    const voices = window.speechSynthesis.getVoices();
+    const preferredVoice =
+      voices.find(v => v.lang.startsWith("en") && (v.name.includes("Natural") || v.name.includes("Neural") || v.name.includes("Google US English") || v.name.includes("Samantha"))) ||
+      voices.find(v => v.lang.startsWith("en") && (v.name.includes("Google") || v.name.includes("Microsoft"))) ||
+      voices.find(v => v.lang.startsWith("en"));
+
+    if (preferredVoice) utter.voice = preferredVoice;
+
+    utter.onstart = function() {
+      isSpeaking = true;
+      setStatus("speaking", "Speaking response...");
+    };
+    utter.onend = function() {
+      isSpeaking = false;
+      setStatus("ready", "Active & Ready");
+    };
+    utter.onerror = function() {
+      isSpeaking = false;
+      setStatus("ready", "Active & Ready");
+    };
+
+    currentUtterance = utter;
+    window.speechSynthesis.speak(utter);
+  }
+
+  function renderMessages() {
+    messagesBox.innerHTML = "";
+    if (messages.length === 0) {
+      messagesBox.innerHTML = `
+        <div style="flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; color:#64748b; padding:20px;">
+          <svg style="width:36px; height:36px; color:#475569; margin-bottom:8px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+          <p style="font-size:13px; font-weight:600; color:#94a3b8; margin:0;">NEXORA Admin Voice</p>
+          <p style="font-size:11px; color:#64748b; margin-top:4px; max-width:220px;">Try: "Add a new employee", "Search for Rahul", "Show projects", or "Open Customers".</p>
+        </div>
+      `;
+      return;
+    }
+
+    messages.forEach(function(m) {
+      const row = document.createElement("div");
+      row.className = "va-msg-row " + m.sender;
+
+      const bubble = document.createElement("div");
+      bubble.className = "va-bubble";
+      bubble.innerText = m.text;
+
+      // Direct quick navigation button if action occurred
+      if (m.action === "navigate" && m.actionData && m.actionData.page) {
+        const pageKey = m.actionData.page.toLowerCase();
+        const dest = ADMIN_ROUTES[pageKey] || m.actionData.route || "/admin/";
+        const pageLabel = pageKey.charAt(0).toUpperCase() + pageKey.slice(1);
+        const navBtn = document.createElement("a");
+        navBtn.href = dest;
+        navBtn.className = "va-action-btn";
+        navBtn.innerHTML = `Open ${pageLabel} &rarr;`;
+        bubble.appendChild(document.createElement("br"));
+        bubble.appendChild(navBtn);
+      }
+
+      const timeSpan = document.createElement("span");
+      timeSpan.className = "va-msg-time";
+      timeSpan.innerText = new Date(m.timestamp).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+
+      row.appendChild(bubble);
+      row.appendChild(timeSpan);
+      messagesBox.appendChild(row);
+    });
+
+    messagesBox.scrollTop = messagesBox.scrollHeight;
+  }
+
+  async function sendMessage(text) {
+    const cleanText = text.trim();
+    if (!cleanText || isSubmitting) return;
+
+    if (autoSendTimer) {
+      clearTimeout(autoSendTimer);
+      autoSendTimer = null;
+    }
+
+    isSubmitting = true;
+    stopSpeaking();
+    stopListening();
+
+    // Add User Message
+    messages.push({
+      sender: "user",
+      text: cleanText,
+      timestamp: new Date()
+    });
+    renderMessages();
+    inputField.value = "";
+    liveBubble.style.display = "none";
+    thinkingBox.style.display = "flex";
+    setStatus("thinking", "Analyzing with Gemini...");
+    hideError();
+
+    const historyPayload = messages.slice(-8).map(m => ({ sender: m.sender, text: m.text }));
+
+    try {
+      const headers = { "Content-Type": "application/json" };
+      if (ADMIN_JWT) {
+        headers["Authorization"] = "Bearer " + ADMIN_JWT;
+      }
+
+      const res = await fetch(AI_ENDPOINT, {
+        method: "POST",
+        headers: headers,
+        body: JSON.stringify({
+          message: cleanText,
+          session_id: sessionId,
+          conversation_history: historyPayload,
+          user_context: {
+            source: "admin",
+            role: "Admin"
+          }
+        })
+      });
+
+      if (!res.ok) {
+        throw new Error("HTTP error " + res.status);
+      }
+
+      const data = await res.json();
+      thinkingBox.style.display = "none";
+
+      messages.push({
+        sender: "agent",
+        text: data.reply,
+        action: data.action,
+        actionData: data.action_data,
+        timestamp: new Date()
+      });
+      renderMessages();
+
+      // Navigation Action
+      if (data.action === "navigate" && data.action_data) {
+        const pageKey = (data.action_data.page || "").toLowerCase();
+        const targetUrl = ADMIN_ROUTES[pageKey] || data.action_data.route;
+        if (targetUrl) {
+          setTimeout(function() {
+            window.location.href = targetUrl;
+          }, 900);
+        }
+      }
+
+      // Spoken TTS
+      speakText(data.reply);
+
+    } catch (err) {
+      console.error("Voice assistant error:", err);
+      thinkingBox.style.display = "none";
+      messages.push({
+        sender: "agent",
+        text: "I encountered an error connecting to the voice service. Please verify that FastAPI is running on port 8001.",
+        timestamp: new Date()
+      });
+      renderMessages();
+      showError("Unable to connect to AI voice service (port 8001).");
+      setStatus("ready", "Active & Ready");
+    } finally {
+      isSubmitting = false;
+    }
+  }
+
+  function updateMuteUI() {
+    if (isMuted) {
+      volOn.style.display = "none";
+      volOff.style.display = "block";
+      muteBtn.title = "Unmute Voice Output";
+    } else {
+      volOn.style.display = "block";
+      volOff.style.display = "none";
+      muteBtn.title = "Mute Voice Output";
+    }
+  }
+
+  // Event Listeners
+  fab.addEventListener("click", toggleOpen);
+  closeBtn.addEventListener("click", toggleOpen);
+  micBtn.addEventListener("click", toggleListening);
+  stopSpeakBtn.addEventListener("click", stopSpeaking);
+
+  muteBtn.addEventListener("click", function() {
+    isMuted = !isMuted;
+    localStorage.setItem("nx_voice_muted", String(isMuted));
+    updateMuteUI();
+    if (isMuted) stopSpeaking();
+  });
+
+  clearBtn.addEventListener("click", function() {
+    messages = [];
+    renderMessages();
+    stopSpeaking();
+  });
+
+  autoGreetChk.addEventListener("change", function(e) {
+    autoGreet = e.target.checked;
+    localStorage.setItem("nx_voice_autogreet", String(autoGreet));
+  });
+
+  // Global namespace for form submit
+  window.NEXORA_VOICE = {
+    handleSubmit: function() {
+      sendMessage(inputField.value);
+    }
+  };
+
+  // Initial Welcome Greeting
+  fetch(WELCOME_ENDPOINT, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ user_context: { role: "Admin" } })
+  })
+  .then(r => r.json())
+  .then(data => {
+    const welcomeText = data.message || "Welcome to NEXORA! Your enterprise administration workspace is ready. How can I help you today?";
+    messages.push({
+      sender: "agent",
+      text: welcomeText,
+      timestamp: new Date()
+    });
+    renderMessages();
+
+    // Auto-speak once per browser session if autogreet enabled
+    const greeted = sessionStorage.getItem("nexora_admin_voice_greeted");
+    if (!greeted && autoGreet && !isMuted) {
+      sessionStorage.setItem("nexora_admin_voice_greeted", "true");
+      speakText(welcomeText);
+    }
+  })
+  .catch(() => {
+    messages.push({
+      sender: "agent",
+      text: "Welcome to NEXORA! Your enterprise administration workspace is ready. How can I help you today?",
+      timestamp: new Date()
+    });
+    renderMessages();
+  });
+
+})();
+</script>
