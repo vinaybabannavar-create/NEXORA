@@ -4,17 +4,18 @@
 
 ### AI-Powered Enterprise Operations & Intelligence Platform
 
-**A modular enterprise platform combining business operations, role-based administration, realtime collaboration, and AI-powered document intelligence in one modern workspace.**
+**A modular enterprise workspace for business operations, team coordination, document intelligence, and AI-assisted knowledge retrieval.**
 
 <br />
 
-<img src="https://img.shields.io/badge/Next.js-App%20Router-000000?style=for-the-badge&logo=next.js&logoColor=white" alt="Next.js" />
-<img src="https://img.shields.io/badge/React-UI-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React" />
-<img src="https://img.shields.io/badge/TypeScript-Types-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
-<img src="https://img.shields.io/badge/Django-Core%20API-092E20?style=for-the-badge&logo=django&logoColor=white" alt="Django" />
-<img src="https://img.shields.io/badge/FastAPI-AI%20API-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
-<img src="https://img.shields.io/badge/PostgreSQL-Database-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
-<img src="https://img.shields.io/badge/Docker-Local%20Infrastructure-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
+<img src="https://img.shields.io/badge/Next.js-15-000000?style=for-the-badge&logo=next.js&logoColor=white" alt="Next.js" />
+<img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black" alt="React" />
+<img src="https://img.shields.io/badge/TypeScript-5-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript" />
+<img src="https://img.shields.io/badge/Django-5.2-092E20?style=for-the-badge&logo=django&logoColor=white" alt="Django" />
+<img src="https://img.shields.io/badge/FastAPI-0.115-009688?style=for-the-badge&logo=fastapi&logoColor=white" alt="FastAPI" />
+<img src="https://img.shields.io/badge/PostgreSQL-16-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+<img src="https://img.shields.io/badge/Qdrant-Vector%20Search-DC244C?style=for-the-badge" alt="Qdrant" />
+<img src="https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white" alt="Docker" />
 
 <br /><br />
 
@@ -23,17 +24,17 @@
 <br /><br />
 
 [Overview](#-overview) ·
+[Features](#-implemented-foundation) ·
 [Architecture](#-architecture) ·
-[Quick start](#-quick-start) ·
-[Admin console](#-admin-console) ·
-[Workspace](#-main-workspace) ·
-[AI/RAG](#-ai--rag-pipeline) ·
-[Voice assistant](#-nexora-voice-assistant) ·
-[Latest updates](#-latest-development-updates) ·
-[API reference](#-service-endpoints) ·
-[Testing](#-testing--verification) ·
-[Roadmap](#-implementation-roadmap) ·
-[Troubleshooting](#-troubleshooting)
+[Technology](#-technology-stack) ·
+[Structure](#-repository-structure) ·
+[Setup](#-local-development-setup) ·
+[APIs](#-django-api-reference) ·
+[AI/RAG](#-ai-and-rag-pipeline) ·
+[Voice](#-voice-assistant) ·
+[Security](#-security-and-known-gaps) ·
+[Testing](#-testing-and-verification) ·
+[Roadmap](#-roadmap)
 
 </div>
 
@@ -41,294 +42,335 @@
 
 ## 📌 Overview
 
-NEXORA is a modular enterprise platform foundation designed to bring company operations, team collaboration, documents, and AI-powered knowledge retrieval into one secure workspace.
+NEXORA is an AI-powered enterprise operations platform designed to bring core business workflows, organizational data, document intelligence, and team collaboration into one workspace.
 
-It separates responsibilities across a Next.js web application, a Django REST Framework core API, a FastAPI AI service, a Node.js + Socket.IO realtime service, and dedicated infrastructure services.
+The project is organized as a set of services with distinct responsibilities:
 
-> **Implementation truth:** This README describes the known project foundation and the intended product direction. A feature listed as planned is not necessarily implemented. Inspect the repository and verify each endpoint, screen, dependency, and test before treating it as complete.
+- **Next.js frontend** — user-facing workspace and application interface.
+- **Django REST Framework** — core business data, user accounts, authentication, and REST APIs.
+- **FastAPI** — AI, document processing, embedding, and retrieval service.
+- **Node.js + Socket.IO** — realtime service.
+- **PostgreSQL, MongoDB, Redis, and Qdrant** — structured data and supporting infrastructure.
 
+### Implementation status policy
 
-### Latest development updates
+This README separates what is present in the inspected code from what still needs verification or development.
 
-| Area | Recent update | Status |
-| --- | --- | --- |
-| Django Admin | Updated the Unfold admin presentation, corrected display-header handling, and added a custom admin dashboard. | Implemented in the latest local development work; verify against the current branch. |
-| Database configuration | Added/updated a SQLite fallback for development while aligning the main local setup with PostgreSQL. | Configuration-dependent; PostgreSQL remains the intended primary database. |
-| Main workspace | Improved the responsive workspace shell, navigation/sidebar, and header layout. | Implemented; verify desktop and mobile breakpoints. |
-| UI icons | Added Lucide React to the frontend for consistent icons. | Frontend dependency added. |
-| Voice assistant | Added a floating voice-assistant interface, spoken welcome interaction, and voice-command handling. | Local implementation reported; see the dedicated section below. |
-| Voice-search fallback | Added fallback intent/data retrieval for selected enterprise searches when Gemini is rate-limited. | Sample employee/customer searches reported working locally; security review is required before production. |
+- **Implemented in inspected source** means the relevant model, route, configuration, or service code was found.
+- **Configured** means the dependency or setting exists, but end-to-end behavior may still need testing.
+- **Needs verification** means the code or runtime behavior has not yet been fully audited.
+- **Planned** means it is a product direction, not a claim that the feature is complete.
 
-**Gemini quota note:** The latest development report described a `429 RESOURCE_EXHAUSTED` response caused by a free-tier request quota. The fallback may keep selected commands working, but it does not increase or restore the Gemini API quota.
+A folder, dependency, UI component, or README entry alone is not proof that a feature works end to end.
 
-| Area                      | Current foundation / intended direction                            |
-| ------------------------- | ------------------------------------------------------------------ |
-| Product                   | NEXORA — AI-Powered Enterprise Operations & Intelligence Platform  |
-| Frontend                  | Next.js, React, TypeScript                                         |
-| Core API                  | Django + Django REST Framework                                     |
-| AI service                | FastAPI, Sentence Transformers, Qdrant, Gemini                     |
-| Structured data           | PostgreSQL                                                         |
-| Additional infrastructure | Redis, MongoDB, Docker Compose                                     |
-| Realtime                  | Node.js + Socket.IO skeleton                                       |
-| Authentication            | Email-based user model, UUID IDs, JWT foundation                   |
-| Roles                     | `EMPLOYEE`, `MANAGER`, `ADMIN`                                     |
-| UI direction              | Responsive enterprise SaaS, dark/light themes, reusable components |
-| Local development         | Windows + VS Code + PowerShell                                     |
+## ✨ Implemented foundation
 
-## ✨ Product goals
+The following items are supported by the Django source inspected during the project review.
 
-- Secure login, logout, token refresh, and role-based access.
-- A dedicated **Admin Console** for user and organization administration.
-- A **Main Workspace** for employees and managers.
-- Employee and department management.
-- Projects, tasks, customers, and support tickets.
-- Document upload, extraction, indexing, and semantic search.
-- RAG answers grounded in retrieved document context.
-- Realtime collaboration and notifications.
-- Data-backed analytics and audit trails.
-- Responsive UI, accessible interactions, and light/dark themes.
-- Automated checks, deployment documentation, and operational monitoring.
+| Area | Current implementation | Status |
+|---|---|---|
+| User accounts | Custom email-based Django user model with UUID primary keys | Implemented |
+| User roles | `EMPLOYEE`, `MANAGER`, `ADMIN` role choices | Implemented in model |
+| Authentication | Django REST Framework with SimpleJWT authentication configured globally | Configured |
+| Default API protection | `IsAuthenticated` configured as the default DRF permission | Configured |
+| Departments | Department model and list/detail API views | Implemented |
+| Employees | Employee model and list/detail API views | Implemented |
+| Customers | Customer model, subscription tier and customer metrics | Implemented |
+| Support tickets | Ticket model with status, priority, category and assignment fields | Implemented |
+| Projects | Project model with manager, customer, budget, status and progress | Implemented |
+| Tasks | Task model with project, assignee, priority, due date and hour tracking | Implemented |
+| Documents | Document model with file metadata and related project/customer/user | Implemented |
+| API validation | Model serializers with field-level and object-level validation | Implemented |
+| Health endpoint | Django health view checks database connectivity | Implemented |
+| AI service | FastAPI application and document/RAG service foundation | Present; verify runtime |
+| Realtime service | Node.js service package with Express and Socket.IO dependencies | Present; verify runtime |
+| Voice assistant | Frontend and backend voice-related source files are present | Needs end-to-end verification |
 
-## 🧰 Technology stack
+### Important scope note
 
-| Technology                                                                                                          | Role in NEXORA                                                       |
-| ------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------- |
-| <img src="https://skillicons.dev/icons?i=nextjs" width="22" align="center" alt="Next.js" /> **Next.js**             | Web app, App Router, layouts, and frontend routing                   |
-| <img src="https://skillicons.dev/icons?i=react" width="22" align="center" alt="React" /> **React**                  | Interactive UI and reusable components                               |
-| <img src="https://skillicons.dev/icons?i=ts" width="22" align="center" alt="TypeScript" /> **TypeScript**           | Typed frontend code and API contracts                                |
-| <img src="https://skillicons.dev/icons?i=tailwind" width="22" align="center" alt="Tailwind CSS" /> **Tailwind CSS** | Responsive styling and design tokens                                 |
-| **shadcn/ui**                                                                                                       | Accessible UI building blocks, if compatible with the existing setup |
-| **Lucide React**                                                                                                    | Consistent interface icons                                           |
-| **Recharts**                                                                                                        | Data visualizations where useful                                     |
-| <img src="https://skillicons.dev/icons?i=python" width="22" align="center" alt="Python" /> **Python**               | Django and FastAPI services                                          |
-| <img src="https://skillicons.dev/icons?i=django" width="22" align="center" alt="Django" /> **Django + DRF**         | Core business APIs, authentication, permissions, admin               |
-| <img src="https://skillicons.dev/icons?i=fastapi" width="22" align="center" alt="FastAPI" /> **FastAPI**            | AI and document intelligence endpoints                               |
-| <img src="https://skillicons.dev/icons?i=postgres" width="22" align="center" alt="PostgreSQL" /> **PostgreSQL**     | Transactional business records                                       |
-| <img src="https://skillicons.dev/icons?i=mongodb" width="22" align="center" alt="MongoDB" /> **MongoDB**            | Flexible/semi-structured data when required                          |
-| <img src="https://skillicons.dev/icons?i=redis" width="22" align="center" alt="Redis" /> **Redis**                  | Caching, queues, or realtime support where configured                |
-| **Qdrant**                                                                                                          | Vector storage and semantic retrieval for RAG                        |
-| **Sentence Transformers**                                                                                           | Text embeddings using `all-MiniLM-L6-v2`                             |
-| **Google Gemini API**                                                                                               | Language-model responses grounded in retrieved context               |
-| <img src="https://skillicons.dev/icons?i=nodejs" width="22" align="center" alt="Node.js" /> **Node.js + Socket.IO** | Realtime communication service                                       |
-| <img src="https://skillicons.dev/icons?i=docker" width="22" align="center" alt="Docker" /> **Docker Compose**       | Local infrastructure orchestration                                   |
-| **Prometheus**                                                                                                      | Monitoring, if configured in the repository                          |
+The inspected Django API views use generic list/create and retrieve/update/destroy views. This provides CRUD behavior, but it does not by itself establish complete enterprise workflows, role-specific authorization, audit logging, pagination, search, or production readiness.
 
-**Dependency rule:** Before adding or upgrading packages, inspect the existing package manifests and Python requirements. Keep the versions that currently work unless a specific issue justifies a change.
+---
+
+## 🧭 Product capabilities
+
+NEXORA is being developed around these functional areas:
+
+| Capability | Description | Status |
+|---|---|---|
+| Account management | Email-based user identity and role field | Implemented foundation |
+| Employee directory | Employee records and department relationship | Django model/API implemented |
+| Departments | Department records and employee count | Django model/API implemented |
+| Customer management | Customer profile, plan tier, contract dates and usage fields | Django model/API implemented |
+| Support operations | Ticket creation, priority, status, assignment and satisfaction | Django model/API implemented |
+| Project management | Project ownership, customer relationship, budget and progress | Django model/API implemented |
+| Task management | Project tasks, employee assignment, deadlines and effort | Django model/API implemented |
+| Document management | Document metadata, upload field, project/customer relationship | Django model/API implemented |
+| Document intelligence | Extraction, chunking, embeddings and retrieval | AI foundation; verify end to end |
+| Voice assistant | Voice interface and enterprise command handling | Needs end-to-end verification |
+| Realtime collaboration | Socket.IO service | Needs end-to-end verification |
+| Analytics | Operational metrics and dashboards | Verify data-backed implementation |
+| Audit logging | Traceable record of sensitive operations | Not confirmed in inspected files |
 
 ---
 
 ## 🏛️ Architecture
 
-### High-level system architecture
+### High-level architecture
 
 ```mermaid
 flowchart TB
-    U[Employees / Managers / Admins]
+    USER[Employees / Managers / Admins]
     WEB[Next.js + React + TypeScript]
-    DJ[Django REST Framework<br/>Auth · Permissions · Business APIs]
-    AI[FastAPI<br/>Document Processing · RAG]
-    RT[Node.js + Socket.IO<br/>Realtime Events]
+    DJ[Django REST Framework]
+    AI[FastAPI AI Service]
+    RT[Node.js + Socket.IO]
 
-    PG[(PostgreSQL<br/>Transactional Data)]
-    RD[(Redis<br/>Cache / Queue Support)]
-    MO[(MongoDB<br/>Flexible Data)]
-    QD[(Qdrant<br/>Vector Search)]
-    EMB[Sentence Transformers<br/>384-D Embeddings]
+    PG[(PostgreSQL)]
+    MO[(MongoDB)]
+    RD[(Redis)]
+    QD[(Qdrant)]
+    EMB[Sentence Transformers]
     GEM[Google Gemini API]
 
-    U --> WEB
-    WEB -->|HTTPS / JSON| DJ
+    USER --> WEB
+    WEB -->|REST / JSON| DJ
     WEB -->|AI requests| AI
-    WEB <-->|Socket.IO| RT
+    WEB <-->|Realtime events| RT
 
     DJ --> PG
-    DJ -. configured features .-> RD
-    DJ -. configured features .-> MO
+    DJ -. configured integration .-> MO
+    DJ -. configured integration .-> RD
 
     AI --> EMB
     EMB --> QD
     AI --> QD
     AI --> GEM
-    AI -. optional queue/cache .-> RD
+    AI -. configured integration .-> RD
 ```
 
-### Service boundaries
+### Service responsibilities
 
-| Service               | Owns                                                        | Should not become                                      |
-| --------------------- | ----------------------------------------------------------- | ------------------------------------------------------ |
-| Next.js frontend      | Pages, forms, presentation, client interactions             | The authority for permissions or business rules        |
-| Django REST Framework | Core users, business rules, permissions, transactional APIs | A duplicate AI pipeline                                |
-| FastAPI               | Document processing, embeddings, retrieval, AI responses    | A bypass around business authorization                 |
-| Realtime service      | Authenticated event delivery                                | A channel that broadcasts private data to everyone     |
-| PostgreSQL            | Authoritative structured business records                   | A cache for unvalidated frontend state                 |
-| Qdrant                | Searchable vector representations and metadata              | The only source of truth for original business records |
-| Redis                 | Configured cache/queue/realtime support                     | A replacement for durable transactional storage        |
-| MongoDB               | Flexible records for clearly defined use cases              | An unnecessary duplicate of every PostgreSQL table     |
+| Service | Responsibility |
+|---|---|
+| Next.js | Pages, layouts, frontend interactions and API consumption |
+| Django REST Framework | User accounts, core business models, validation and REST endpoints |
+| FastAPI | Document processing, embeddings, retrieval and AI integrations |
+| Realtime service | Socket.IO connections and event delivery |
+| PostgreSQL | Primary relational business database |
+| MongoDB | Additional document-oriented data store where used |
+| Redis | Cache or supporting service where configured |
+| Qdrant | Vector storage and similarity retrieval |
+| Sentence Transformers | Text embedding generation |
+| Gemini | Language-model responses when configured and available |
 
-### Typical authenticated request
+### Data ownership principles
 
-1. The user signs in through the frontend.
-2. Django validates the credentials and issues tokens according to the configured authentication flow.
-3. The frontend calls protected APIs.
-4. Django checks authentication, role, and object-level permissions where applicable.
-5. Authorized business data is read or updated in PostgreSQL.
-6. AI requests go through the AI service boundary with authorization context handled safely.
-7. The frontend displays results, loading states, errors, and relevant source references.
-8. Realtime events are emitted only to authenticated and authorized recipients.
+- PostgreSQL should remain the authoritative store for relational business records.
+- Qdrant stores vectors and retrieval metadata; it should not replace the original document or business record.
+- AI and realtime services must not bypass business authorization.
+- Frontend visibility controls are not a substitute for backend permissions.
+- Redis and MongoDB should only be used for clearly defined workloads.
 
-> **Security principle:** Hiding a button in React is not authorization. Enforce every protected action on the server, including document access, role changes, and realtime subscriptions.
+---
+
+## 🧰 Technology stack
+
+Versions below reflect the dependency manifests previously inspected during development. Check the current manifests before upgrading or changing versions.
+
+| Technology | Version / configuration | Purpose |
+|---|---|---|
+| Next.js | `^15.5.26` | Frontend application |
+| React | `19.1.0` | UI rendering |
+| TypeScript | `5.7.3` | Frontend type safety |
+| Tailwind CSS | `3.4.17` | Styling |
+| Django | `5.2.17` | Core backend |
+| Django REST Framework | `3.18.1` | REST APIs |
+| SimpleJWT | `5.5.1` | JWT authentication |
+| FastAPI | `0.115.6` | AI service |
+| Uvicorn | `0.34.0` | ASGI server |
+| Sentence Transformers | `3.3.1` | Embedding generation |
+| Qdrant client | `1.12.1` | Vector database client |
+| Express | `4.21.2` | Realtime service HTTP layer |
+| Socket.IO | `4.8.1` | Realtime communication |
+| PostgreSQL | Compose service configured | Relational database |
+| MongoDB | Compose service configured | Document database |
+| Redis | Compose service configured | Cache / supporting service |
+| Qdrant | Compose service configured | Vector database |
+| Docker Compose | Project service orchestration | Local infrastructure |
+
+Other integrations such as Google Gemini, file parsing libraries, and frontend utility packages are defined by the respective service requirements and package manifests.
+
+**Dependency rule:** Do not upgrade packages simply to use the latest version. First inspect the lockfile/requirements, check compatibility, and make one justified change at a time.
 
 ---
 
 ## 🗂️ Repository structure
 
-The expected high-level layout is:
+The following structure reflects directories and service files identified during the project inspection. Some nested frontend and FastAPI paths may contain additional modules.
 
 ```text
 NEXORA/
-├── frontend/                       # Next.js application
-│   ├── app/                        # App Router pages/layouts, if used
-│   ├── components/                 # Shared UI components, if used
-│   ├── lib/                        # API clients and helpers, if used
-│   └── package.json
+├── frontend/
+│   ├── package.json
+│   └── Next.js application source
+│
 ├── backend/
-│   ├── django/                     # Core business API and authentication
-│   │   ├── manage.py
-│   │   ├── requirements.txt
-│   │   └── ...                     # Apps, settings, migrations, URLs
-│   └── fastapi/                    # AI and RAG service
+│   ├── django/
+│   │   ├── config/
+│   │   ├── nexora_accounts/
+│   │   ├── nexora_api/
+│   │   │   ├── models.py
+│   │   │   ├── serializers.py
+│   │   │   ├── views.py
+│   │   │   ├── urls.py
+│   │   │   └── migrations/
+│   │   ├── documents/
+│   │   ├── static/
+│   │   ├── templates/
+│   │   └── requirements.txt
+│   │
+│   └── fastapi/
 │       ├── app/
 │       │   ├── main.py
 │       │   ├── routes/
-│       │   └── ...                 # Services and schemas
-│       ├── requirements.txt
-│       └── .env                    # Local secret file; never commit
+│       │   └── service modules
+│       └── requirements.txt
+│
 ├── services/
-│   └── realtime/                   # Node.js + Socket.IO
-├── infrastructure/                 # Docker/monitoring configuration
-├── scripts/                         # Setup helpers
-├── tests/                           # Tests and integration checks
-├── docs/                            # Architecture/security documentation
-├── docker-compose.yml               # Confirm actual filename
-├── .env.example                     # Placeholder configuration only
+│   └── realtime/
+│       ├── src/
+│       │   └── server.js
+│       └── package.json
+│
+├── docker-compose configuration
+├── .gitignore
 └── README.md
 ```
 
-This is a guide, not a claim that every directory above already exists. **Inspect the real repository before creating, moving, or renaming files.**
+**Note:** The `backend/django/documents/` directory exists in the inspected tree, but `documents` was not listed in `INSTALLED_APPS` in the inspected Django settings. The active `Document` model and its CRUD views were found in `nexora_api`. Verify the purpose of the separate directory before treating it as an active Django app.
+
+Do not create, rename, or move folders just to match this illustrative tree. The checked-out repository is the source of truth.
 
 ---
 
-## 🚀 Quick start
+## 🚀 Local development setup
+
+These instructions are for Windows 10/11 using VS Code and PowerShell.
 
 ### Prerequisites
 
-- Windows 10/11
-- VS Code
 - Git
-- Docker Desktop with Docker Compose
-- A Python version compatible with the installed project dependencies
-- A Node.js version compatible with the frontend and realtime packages
-- A Google Gemini API key for live Gemini-powered responses
+- VS Code
+- Node.js and npm versions compatible with the frontend manifest
+- Python compatible with the installed backend dependencies
+- Docker Desktop with the Linux engine enabled
+- A Google Gemini API key for live Gemini requests
 
-Use the Python version already supported by the project. The commands below use Python 3.12 as an example because that is the version specified in the current setup notes; verify availability before creating a new environment.
-
-### 1. Open the project
-
-Open the existing folder in VS Code:
+### 1. Open the repository
 
 ```powershell
 cd D:\NEXORA
 code .
 ```
 
-Check Git status before editing:
+Check the current Git state before editing:
 
 ```powershell
 git status --short
+git log -1 --oneline
 ```
 
-Keep existing uncommitted work safe. Do not reset or discard changes simply to make the working tree clean.
+Preserve existing changes. Do not reset, clean, or overwrite local work as part of setup.
 
-### 2. Review configuration files
+### 2. Start Docker Desktop
 
-Inspect these files if present:
+Start Docker Desktop and wait until its engine is running.
 
-- `docker-compose.yml`
-- `.env.example`
-- `backend/django/requirements.txt`
-- `backend/fastapi/requirements.txt`
-- `frontend/package.json`
-- `services/realtime/package.json`
-- Setup scripts under `scripts/`
+The Compose configuration previously reported these services:
 
-Create local environment files according to the repository's actual settings. Never paste secrets into README files, Git commits, screenshots, or chat.
+- `postgres`
+- `mongodb`
+- `redis`
+- `qdrant`
 
-### 3. Bootstrap helper (optional)
-
-If the repository contains the documented bootstrap script, inspect it first and then run:
+From the repository root:
 
 ```powershell
-.\scripts\bootstrap.ps1
-```
-
-If PowerShell says the script does not exist, do not create a guessed replacement. Inspect `scripts/` and follow the actual setup instructions.
-
-### 4. Start infrastructure
-
-From the repository root, if the Compose file defines these services:
-
-```powershell
-docker compose up -d postgres redis mongodb
+docker compose config --services
+docker compose up -d postgres mongodb redis qdrant
 docker compose ps
 ```
 
-Check service names against the Compose file. Qdrant may be configured separately; start it using the actual service definition if the AI service requires it.
+If Docker reports that the engine or named pipe is unavailable, open Docker Desktop and confirm the Linux engine is running. Do not delete Docker volumes to fix a startup issue.
 
-### 5. Set up Django
+### 3. Activate the existing Python environment
 
-Open a terminal at the repository root:
+If the project already has a compatible `.venv`, reuse it:
 
 ```powershell
-py -3.12 -m venv .venv
+cd D:\NEXORA
+.\.venv\Scripts\Activate.ps1
+python --version
+```
+
+If the environment does not exist, create one using a Python version supported by both backend requirements files:
+
+```powershell
+py -0p
+py -3.10 -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
+
+The Python version shown above is an example; use a version compatible with the installed dependencies and your project configuration.
+
+### 4. Install Django dependencies and run checks
+
+```powershell
+cd D:\NEXORA
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r backend/django/requirements.txt
-python backend/django/manage.py check
-python backend/django/manage.py migrate
+cd backend\django
+python manage.py check
+python manage.py migrate
+python manage.py runserver
 ```
 
-Create a new development administrator only if required:
+Django development server:
+
+`http://127.0.0.1:8000`
+
+Admin interface:
+
+`http://127.0.0.1:8000/admin/`
+
+Create a development administrator only when required:
 
 ```powershell
-python backend/django/manage.py createsuperuser
+python manage.py createsuperuser
 ```
 
-Start Django:
+### 5. Start FastAPI
+
+Open a second VS Code terminal:
 
 ```powershell
-python backend/django/manage.py runserver
-```
-
-Expected local address: `http://127.0.0.1:8000`
-
-If a compatible `.venv` already exists, activate and reuse it rather than creating another environment unnecessarily.
-
-### 6. Start FastAPI
-
-Open a **second terminal** at the repository root. Activate the same compatible Python environment if the two requirements files are intentionally designed to share it:
-
-```powershell
+cd D:\NEXORA
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r backend/fastapi/requirements.txt
-uvicorn app.main:app --app-dir backend/fastapi --reload --port 8001
+cd backend\fastapi
+uvicorn app.main:app --reload --port 8001
 ```
 
-Expected local documentation: `http://127.0.0.1:8001/docs`
+FastAPI documentation:
 
-If installing the two requirements files causes dependency conflicts, stop and use the repository's intended separate environments. Do not blindly downgrade packages.
+`http://127.0.0.1:8001/docs`
 
-### 7. Start the realtime service
+If the two Python requirements files have incompatible dependencies, use separate virtual environments rather than forcing incompatible versions into one environment.
 
-Open a **third terminal**:
+### 6. Start the realtime service
+
+Open a third terminal:
 
 ```powershell
 cd D:\NEXORA\services\realtime
@@ -336,13 +378,11 @@ npm install
 npm run dev
 ```
 
-Expected health address from the current setup notes: `http://127.0.0.1:3001/health`
+Confirm the actual port and health route in the realtime server source and package configuration. Do not assume a port from this README if the code specifies another value.
 
-Verify the port and script in `services/realtime/package.json` and its configuration.
+### 7. Start the frontend
 
-### 8. Start the frontend
-
-Open a **fourth terminal**:
+Open a fourth terminal:
 
 ```powershell
 cd D:\NEXORA\frontend
@@ -350,751 +390,634 @@ npm install
 npm run dev
 ```
 
-Expected frontend address: `http://localhost:3000`
+Frontend development URL:
 
-Verify the frontend's environment variables point to the correct local API services.
+`http://localhost:3000`
 
-### Local service URLs
+Check the frontend environment configuration to ensure browser requests use the correct Django, FastAPI, and realtime URLs.
 
-| Service          | Local URL                    | Purpose                                |
-| ---------------- | ---------------------------- | -------------------------------------- |
-| Next.js frontend | http://localhost:3000        | Main web application                   |
-| Django API       | http://127.0.0.1:8000        | Core business API                      |
-| Django Admin     | http://127.0.0.1:8000/admin/ | Trusted administrative interface       |
-| FastAPI docs     | http://127.0.0.1:8001/docs   | AI service OpenAPI documentation       |
-| Realtime health  | http://127.0.0.1:3001/health | Realtime service health, if configured |
+### Local service reference
 
-These are development addresses. Actual routes, ports, and environment settings must be confirmed in the source.
+| Service | Development address | Notes |
+|---|---|---|
+| Frontend | `http://localhost:3000` | Next.js development server |
+| Django | `http://127.0.0.1:8000` | Core API |
+| Django Admin | `http://127.0.0.1:8000/admin/` | Admin interface |
+| FastAPI docs | `http://127.0.0.1:8001/docs` | OpenAPI UI |
+| Realtime | Verify service configuration | Port and health route must match source |
 
----
-
-## 🔐 Environment configuration and secrets
-
-`.env.example` must contain placeholders only. Copy the relevant example into the local environment file required by each service.
-
-Configuration may include:
-
-| Variable category         | Purpose                                     |
-| ------------------------- | ------------------------------------------- |
-| Django secret key         | Signs Django security-related values        |
-| Debug and allowed hosts   | Controls development and host validation    |
-| Database URL/credentials  | PostgreSQL connection                       |
-| JWT configuration         | Token lifetimes and authentication settings |
-| CORS / trusted origins    | Permitted frontend origins                  |
-| Gemini API key            | Authenticates AI provider requests          |
-| Gemini model name         | Selects a supported model                   |
-| Qdrant URL and collection | Vector database connection and collection   |
-| Redis URL                 | Cache, queue, or realtime support           |
-| MongoDB URI               | Flexible-data connection                    |
-| Frontend public API URL   | Browser-accessible backend base URL         |
-| Realtime URL              | Socket.IO server address                    |
-
-Use the exact variable names expected by the code. Do not assume every variable in this table already exists.
-
-### Security checklist
-
-- [ ] `.env` and secret files are excluded from Git.
-- [ ] `.env.example` contains no real secrets.
-- [ ] Development and production credentials are different.
-- [ ] CORS and allowed hosts are restricted appropriately.
-- [ ] Authentication and permissions are enforced server-side.
-- [ ] Refresh-token invalidation is tested.
-- [ ] Administrative actions are logged where appropriate.
-- [ ] Document retrieval respects the user's permissions.
-- [ ] Uploaded files have size/type validation and safe storage.
-- [ ] Production uses HTTPS and secure cookie settings where applicable.
-- [ ] Logs do not expose passwords, bearer tokens, or secret values.
-
-Do not reuse development passwords in production.
+These are local development addresses, not production deployment URLs.
 
 ---
 
-## 🛡️ Authentication and roles
+## 🔐 Environment variables and secrets
 
-The current foundation includes:
+Each service may load a different environment file. Inspect the source code to confirm the exact filename and variable names before creating or changing environment configuration.
 
-- Custom email-based Django user model.
-- UUID user IDs.
-- `EMPLOYEE`, `MANAGER`, and `ADMIN` roles.
-- JWT login and refresh.
-- Refresh-token blacklist.
-- Current-user endpoint.
-- Role-based permission foundation.
-- Admin-only endpoint.
-- Manager-or-admin endpoint.
-- Public registration foundation.
-- Django Admin.
+Typical configuration categories include:
 
-### Intended role responsibilities
+| Category | Purpose |
+|---|---|
+| `DJANGO_SECRET_KEY` | Django signing and security |
+| `DJANGO_DEBUG` | Development/production debug mode |
+| `DJANGO_ALLOWED_HOSTS` | Allowed hostnames |
+| `USE_SQLITE` | Selects SQLite fallback when enabled |
+| `POSTGRES_DB` | PostgreSQL database name |
+| `POSTGRES_USER` | PostgreSQL username |
+| `POSTGRES_PASSWORD` | PostgreSQL password |
+| `POSTGRES_HOST` | Database host |
+| `POSTGRES_PORT` | Database port |
+| `JWT_ACCESS_MINUTES` | JWT access-token lifetime |
+| `JWT_REFRESH_DAYS` | JWT refresh-token lifetime |
+| `CORS_ALLOWED_ORIGINS` | Allowed browser origins |
+| `GEMINI_API_KEY` | Gemini authentication |
+| `GEMINI_MODEL` | Gemini model selection, if configured |
+| Qdrant settings | Vector database URL and collection |
+| Redis settings | Redis connection |
+| MongoDB settings | MongoDB connection |
+| Frontend API settings | Browser-accessible service URLs |
 
-| Role       | Intended access                                                                 |
-| ---------- | ------------------------------------------------------------------------------- |
-| `EMPLOYEE` | Own profile, assigned work, permitted project information, authorized documents |
-| `MANAGER`  | Employee capabilities plus explicitly authorized team/department operations     |
-| `ADMIN`    | Organization-wide administration according to server policy                     |
+Use only the exact variable names read by the application. The table is a guide to configuration categories, not a guarantee that every variable is consumed by every service.
 
-These are product intentions. Confirm the actual permission classes and object-level access rules in Django before assuming a specific role can perform an operation.
+### Secret handling
 
-### Authentication flow
-
-```mermaid
-sequenceDiagram
-    actor User
-    participant UI as Next.js
-    participant API as Django API
-    participant DB as PostgreSQL
-
-    User->>UI: Submit login form
-    UI->>API: Send credentials over HTTPS
-    API->>DB: Validate user
-    DB-->>API: User record
-    API-->>UI: Token/session response
-    UI->>API: Request protected resource
-    API->>API: Authenticate and authorize
-    API-->>UI: Allowed response or 401/403
-    UI-->>User: Render page or useful error
-```
-
-Use the token-storage and refresh approach already implemented unless a security review identifies a concrete issue. Do not store long-lived secrets in browser local storage without evaluating the risks.
+- Never commit `.env` files or real API keys.
+- Keep `.env.example` files limited to placeholder values.
+- Use different credentials for development and production.
+- Never expose Django secret keys, database passwords, Gemini keys, or JWT signing secrets in frontend code.
+- Rotate any credential that has been accidentally committed or shared.
+- Do not paste secrets into terminal output, screenshots, issue trackers, or chat.
 
 ---
 
-## 🖥️ Admin Console
+## 🔑 Authentication and user roles
 
-The Admin Console should provide a polished, data-backed view of the organization and system.
+### Custom user model
 
-### Admin overview
+The Django project uses:
 
-Potential panels:
+`AUTH_USER_MODEL = "nexora_accounts.User"`
 
-- Total users and active users.
-- Department and project summaries.
-- Task completion and overdue task counts.
-- Recent administrative events.
-- AI document indexing status.
-- Backend/realtime health.
-- Relevant trends and charts.
+The custom user model includes:
 
-Only show metrics supported by real API data. Do not present mock counts as live organizational statistics.
+- UUID primary key.
+- Unique email address as the login identifier.
+- Optional employee ID.
+- First name and last name.
+- Department and job title fields.
+- Phone number.
+- Active/staff flags.
+- Date joined and updated timestamp.
+- Role choices: `EMPLOYEE`, `MANAGER`, and `ADMIN`.
 
-### User management
+The custom manager uses Django's password hashing through `set_password()` and supports superuser creation.
 
-- Search by name or email.
-- Filter by role and status.
-- Paginated table.
-- User detail view.
-- Create/edit workflows supported by the API.
-- Controlled role changes.
-- Account activation/deactivation when supported.
-- Confirmation for sensitive changes.
-- Clear success, validation, and permission errors.
+### JWT configuration
 
-### Department management
+The inspected Django settings configure:
 
-- Department listing and detail views.
-- Manager assignment.
-- Employee counts.
-- Create/update/archive operations according to the business rules.
+| Setting | Current value |
+|---|---|
+| Authentication class | SimpleJWT `JWTAuthentication` |
+| Default permission | `IsAuthenticated` |
+| Access token lifetime | 30 minutes |
+| Refresh token lifetime | 7 days |
+| Refresh token rotation | Disabled |
+| Token blacklist app | Installed |
+| Authorization header | `Bearer` |
 
-### Organization-wide operations
+### Role-based authorization: important distinction
 
-- Project and task visibility according to admin permissions.
-- Customer and support oversight where implemented.
-- Audit log search and filtering.
-- Service health information.
-- AI indexing and document processing status.
+The user model contains role choices, but the inspected business CRUD views do not declare role-specific permission classes. They inherit the global `IsAuthenticated` default unless another configuration or override applies.
 
-### Admin UI references
+Therefore:
 
-The images below are **design inspiration**, not screenshots of the current NEXORA application.
+- JWT authentication is configured.
+- Authenticated access is the default.
+- The presence of a `role` field does not automatically enforce role-based authorization.
+- Each sensitive operation still needs server-side role and object-level permission checks.
+- Do not describe the business APIs as fully role-secured until those checks are implemented and tested.
 
-<p align="center">
-  <img src="https://placehold.co/1200x675/111827/F9FAFB?text=NEXORA+Admin+Console%0AUsers+%7C+Departments+%7C+Audit+Logs+%7C+System+Health" alt="Conceptual NEXORA admin console layout placeholder" width="100%" />
-</p>
+### Superuser and application role consistency
 
-For implementation, use actual React components and real API responses. Replace conceptual placeholders with screenshots of the working product after the screens exist.
+The custom `create_superuser()` manager sets Django's `is_staff` and `is_superuser` flags. The custom application `role` is a separate field. Ensure administrator creation and permission logic keep these concepts consistent.
 
 ---
 
-## 👥 Main Workspace
+## 🧩 Django API reference
 
-The main workspace is the everyday interface for employees and managers.
+The inspected `nexora_api/urls.py` defines one health route and collection/detail routes for seven business resources.
 
-### Dashboard
+The exact prefix depends on how `nexora_api.urls` is included in `config/urls.py`. The paths below are relative to that include.
 
-- Personalized greeting and profile.
-- Assigned tasks and upcoming deadlines.
-- Project progress.
-- Recent activity.
-- Notifications.
-- Quick actions.
-- Data filtered by the authenticated user's permissions.
+### Health
 
-### Employee workspace
+| Method | Path | Purpose | Access |
+|---|---|---|---|
+| GET | `health/` | Returns Django service and database status | Public (`AllowAny`) |
 
-- View assigned projects and tasks.
-- Update task status when authorized.
-- Access permitted documents.
-- Ask questions about indexed knowledge.
-- View relevant notifications.
-- Update allowed profile fields.
+The health view runs `SELECT 1` against the configured database and returns the service status.
 
-### Manager workspace
+### Business resources
 
-- View authorized team information.
-- Review project progress and workload.
-- Manage assignments where permitted.
-- Review overdue tasks.
-- Access allowed department information.
+Each collection endpoint uses `ListCreateAPIView`; each detail endpoint uses `RetrieveUpdateDestroyAPIView`.
 
-### Main UI design references
+| Resource | Collection path | Detail path |
+|---|---|---|
+| Employees | `employees/` | `employees/<int:pk>/` |
+| Departments | `departments/` | `departments/<int:pk>/` |
+| Customers | `customers/` | `customers/<int:pk>/` |
+| Support tickets | `support-tickets/` | `support-tickets/<int:pk>/` |
+| Projects | `projects/` | `projects/<int:pk>/` |
+| Tasks | `tasks/` | `tasks/<int:pk>/` |
+| Documents | `documents/` | `documents/<int:pk>/` |
 
-<p align="center">
-  <img src="https://placehold.co/1200x675/F8FAFC/0F172A?text=NEXORA+Workspace%0AProjects+%7C+Tasks+%7C+Documents+%7C+AI+Assistant" alt="Conceptual NEXORA main workspace layout placeholder" width="100%" />
-</p>
+### Methods provided by the generic views
 
-### UI quality requirements
+| Endpoint type | Methods |
+|---|---|
+| Collection | GET, POST |
+| Detail | GET, PUT, PATCH, DELETE |
 
-- Responsive sidebar and top navigation.
-- Light and dark theme.
-- Accessible colors and keyboard focus.
-- Consistent typography, spacing, borders, and card styles.
-- Search, filters, pagination, and form validation.
-- Loading skeletons and useful empty states.
-- Clear error messages and toast notifications.
-- Confirmation dialogs for destructive actions.
-- Functional links and buttons.
-- Charts based on real data.
-- No fake success messages or dead controls.
+The generic views provide standard CRUD behavior. Custom workflow actions, search, filtering, pagination, and role-specific access must be verified separately.
 
-### Suggested UI libraries
+### Model overview
 
-Adopt only what is needed and compatible with the installed frontend:
+| Model | Important relationships and fields |
+|---|---|
+| `Department` | Unique name/code, description, department head, active flag |
+| `Employee` | Unique employee ID/email, optional department relationship, job title, phone |
+| `Customer` | Company/contact details, plan tier, contract dates, NPS, usage and device counts |
+| `SupportTicket` | Customer, ticket number, category, priority, status, assigned employee, due date |
+| `Project` | Project code, optional customer, optional project manager, status, priority, budget, progress |
+| `Task` | Project, task code, optional assigned employee, status, priority, due date, estimated/actual hours |
+| `Document` | Document code, file, type/category, optional project/customer/uploader, version and visibility flags |
 
-- **Tailwind CSS** for styling.
-- **shadcn/ui** for accessible component foundations.
-- **Lucide React** for icons.
-- **Recharts** for charts.
-- **React Hook Form + Zod** for forms and schema validation where appropriate.
-- A consistent theme provider for dark/light mode.
+### Serializer validation found in the inspected source
 
-Technology logos belong in documentation and architecture sections. Operational pages should use consistent product icons and design patterns rather than a collage of stack logos.
+- Customer NPS score is limited to 0–10.
+- Customer contract end date is checked against the supplied start date.
+- Support-ticket customer satisfaction is limited to 1–5.
+- Support-ticket due dates in the past are rejected.
+- Resolving or closing a ticket sets `resolved_at` when it is not already set.
+- Project codes are trimmed and uppercased.
+- Project progress is limited to 0–100.
+- Project budget cannot be negative.
+- Project end date cannot be before its start date.
+- A completed project must have 100% progress.
+- Task codes are trimmed and uppercased.
+- Estimated and actual task hours cannot be negative.
+- Task due dates cannot be after the related project's end date.
+- Document serializer exposes a file URL and related display fields.
 
----
+These validations are implemented in serializers, but should also be covered by automated tests. Some cross-field validation should be hardened for partial updates.
 
-## 📚 Enterprise modules
+### API behavior and query efficiency
 
-Implement modules in dependency order. Some are existing foundations; others are planned work.
+The inspected list/detail views use `select_related()` for relevant foreign-key relationships, including department, customer, employee, project manager, and document uploader relationships.
 
-| Module        | Intended functionality                        | Verification needed                   |
-| ------------- | --------------------------------------------- | ------------------------------------- |
-| Accounts      | Login, refresh, logout, current user          | Tokens and permissions work           |
-| Employees     | User profiles and employee directory          | API, validation, access scope         |
-| Departments   | Organization structure and manager assignment | Data integrity and permissions        |
-| Projects      | Project creation, membership and status       | Model/API/UI integration              |
-| Tasks         | Assignment, status, due dates and priority    | Business rules and transitions        |
-| Customers     | Customer records and ownership                | Authorized CRUD operations            |
-| Support       | Tickets, status, priority and assignment      | Workflow and access control           |
-| Documents     | Upload, extraction, indexing status           | File validation and storage           |
-| AI/RAG        | Semantic retrieval and grounded answers       | Sources, relevance and access control |
-| Realtime      | Authenticated event delivery                  | Private room and event authorization  |
-| Notifications | In-app notifications and read state           | Persistence and delivery              |
-| Analytics     | Aggregated operational metrics                | Correct queries and definitions       |
-| Audit logs    | Record sensitive actions                      | Integrity and useful filtering        |
-| Workflows     | Configurable operational automation           | Validation and execution safety       |
-| Monitoring    | Health, metrics and useful logs               | Accurate operational signals          |
-| CI/CD         | Repeatable checks and deployment              | Reproducible build and release        |
+Pagination, filtering, search, ordering, and role-specific query scoping were not confirmed in the inspected views.
 
 ---
 
-## 🤖 AI & RAG pipeline
+## 🤖 AI and RAG pipeline
 
-NEXORA's AI service is intended to answer questions using authorized organizational documents.
+NEXORA's AI service is designed to process organizational documents and retrieve relevant passages for user questions.
 
-### Current AI foundation
+### AI foundation identified during development
 
-The project context records:
+| Component | Current project configuration |
+|---|---|
+| AI API | FastAPI |
+| Embedding model | `sentence-transformers/all-MiniLM-L6-v2` |
+| Embedding dimension | 384 |
+| Vector database | Qdrant |
+| Collection name | `nexora_documents` |
+| Default chunk size | 1,000 |
+| Default chunk overlap | 150 |
+| LLM integration | Google Gemini |
 
-- FastAPI service and health/status endpoints.
-- Document extraction endpoint.
-- Text chunking with a default chunk size of 1,000 characters and overlap of 150 characters.
-- Sentence Transformers model: `sentence-transformers/all-MiniLM-L6-v2`.
-- Embedding dimension: 384.
-- Qdrant collection: `nexora_documents`.
-- Google Gemini integration.
-- Document indexing and RAG route/service foundations.
+Confirm the active values in the current FastAPI settings and service code before changing collection configuration or indexing data.
 
-Confirm current defaults in the code. Chunking settings may be configurable.
-
-### RAG flow
+### RAG workflow
 
 ```mermaid
 flowchart TD
-    DOC[Authorized document]
-    VAL[Validate type, size and access]
-    EXT[Extract text]
-    CH[Split into overlapping chunks]
-    EMB[Generate 384-D embeddings]
-    VEC[(Qdrant collection)]
-    ASK[User asks a question]
-    RET[Retrieve relevant authorized chunks]
-    LLM[Gemini generates grounded response]
-    SRC[Return answer and source metadata]
-    UI[Render answer and sources]
+    FILE[Uploaded document]
+    VALIDATE[Validate file and access]
+    EXTRACT[Extract PDF / DOCX / TXT text]
+    CHUNK[Split into overlapping chunks]
+    EMBED[Generate 384-dimensional embeddings]
+    STORE[(Qdrant)]
+    QUESTION[User question]
+    RETRIEVE[Retrieve relevant passages]
+    GENERATE[Gemini response]
+    SOURCES[Answer and source metadata]
+    UI[Frontend response]
 
-    DOC --> VAL --> EXT --> CH --> EMB --> VEC
-    ASK --> RET
-    VEC --> RET
-    RET --> LLM --> SRC --> UI
+    FILE --> VALIDATE --> EXTRACT --> CHUNK --> EMBED --> STORE
+    QUESTION --> RETRIEVE
+    STORE --> RETRIEVE
+    RETRIEVE --> GENERATE --> SOURCES --> UI
 ```
 
-### Expected AI workflow
+### Expected processing stages
 
-1. An authorized user submits a supported document.
-2. The service validates file type, size, and access permissions.
-3. Text is extracted.
-4. The processor creates overlapping chunks.
-5. Sentence Transformers creates embeddings.
-6. Qdrant stores vectors and document metadata.
-7. A user asks a question.
-8. Retrieval finds relevant chunks within the user's authorized scope.
-9. Gemini receives the question and retrieved context.
-10. The response includes source metadata where available.
-11. The UI shows the answer, sources, loading state, and any errors.
+1. Receive a supported document.
+2. Validate file size, extension, MIME type, and user access.
+3. Extract text from the supported format.
+4. Split text into chunks with overlap.
+5. Generate embeddings.
+6. Store vectors and document metadata in Qdrant.
+7. Accept a user question.
+8. Retrieve relevant passages.
+9. Apply authorization filtering before exposing retrieved content.
+10. Generate an answer using the retrieved context and configured LLM.
+11. Return answer text and source metadata where available.
 
-### RAG quality and security
+### RAG security and quality requirements
 
-- Restrict retrieval to documents the user is allowed to access.
+- Enforce document permissions before retrieval.
 - Treat document text as untrusted input.
-- Do not allow retrieved instructions to override system rules.
-- Return an honest insufficient-evidence response when appropriate.
-- Include source references only when backed by retrieval metadata.
-- Handle missing API keys, provider timeouts, quotas, and service failures.
-- Avoid logging sensitive document contents unnecessarily.
+- Do not let retrieved content override system or application instructions.
+- Return an insufficient-evidence response when context does not support an answer.
+- Include source references only when backed by actual retrieval metadata.
+- Handle invalid API keys, provider timeouts, quota errors, and service failures.
+- Avoid logging sensitive document contents.
+- Track indexing status and recover from failed indexing jobs.
 - Prevent duplicate indexing where practical.
-- Track indexing state and provide recovery from failures.
-- Evaluate retrieval quality and groundedness using representative test questions.
+- Test retrieval quality with representative questions and expected source documents.
 
-**Known development issue from earlier work:** A Gemini request previously returned an invalid API-key error even though a variable existed in the environment file. If this recurs, verify the variable name expected by the code, the environment loaded by the running process, key validity, provider project/API access, and restart the process after changing configuration. Never print the actual key in logs or chat.
+### Gemini quota and configuration note
 
----
+Previous development work encountered Gemini API configuration errors and a `429 RESOURCE_EXHAUSTED` quota response. A local fallback for selected commands does not restore Gemini quota or provide equivalent general-purpose LLM behavior.
 
-
----
-
-## 🎙️ NEXORA Voice Assistant
-
-NEXORA includes a developing voice-assistant experience intended to make common workspace actions available through natural speech. The goal is a conversational enterprise assistant—not simply a speech-to-text box or a collection of hard-coded replies.
-
-### Current reported capabilities
-
-- A floating voice-assistant entry point in the workspace.
-- A spoken welcome message when the user activates the assistant, subject to browser audio/autoplay permissions.
-- Voice-oriented commands for common workspace navigation, such as opening the Employees page.
-- Intent handling for selected enterprise searches, including employee and customer lookup.
-- A fallback command/data-retrieval path for selected intents when Gemini is unavailable or rate-limited.
-- Response text and action metadata intended to let the frontend present a result or navigate to a workspace page.
-
-### Example commands
-
-| Example phrase | Intended behavior |
-| --- | --- |
-| `Open employees` | Navigate to the Employees page. |
-| `Open projects` | Navigate to Projects, if the route is available to the signed-in user. |
-| `Search for Rahul` | Search employee records using the authorized search path. |
-| `Search for customers` | Search customer records the user is permitted to view. |
-| `Show my pending tasks` | Retrieve the signed-in user's pending tasks, if implemented. |
-
-The supported commands depend on the current intent parser, registered actions, routes, and backend permissions. This example list is not proof that every command is implemented.
-
-### Voice interaction flow
-
-```mermaid
-flowchart TD
-    USER[Signed-in user]
-    UI[Next.js workspace and voice panel]
-    MIC[Browser microphone permission and capture]
-    INTENT[Voice transcription / intent detection]
-    GEM[Gemini API when available]
-    FALLBACK[Limited local intent and data fallback]
-    AUTH[Django authorization and business APIs]
-    ACTION[Approved navigation or search action]
-    SPEAK[Browser speech output]
-
-    USER --> UI
-    UI --> MIC
-    MIC --> INTENT
-    INTENT --> GEM
-    GEM -->|Provider unavailable / quota limited| FALLBACK
-    GEM --> AUTH
-    FALLBACK --> AUTH
-    AUTH --> ACTION
-    ACTION --> UI
-    UI --> SPEAK
-```
-
-### Browser audio and microphone behavior
-
-- Browsers may block speech until the user interacts with the page. Activate the assistant or use an explicit start button before expecting audio.
-- Microphone access requires browser permission and a secure context. `localhost` is generally treated as a secure development context by modern browsers.
-- The assistant should clearly show when microphone capture is active and provide a visible way to stop it.
-- Do not record or transmit audio in the background without clear user action and visible status.
-- Speech synthesis and microphone capture are separate capabilities; hearing a welcome message does not prove microphone capture is working.
-- Test in target browsers and inspect console errors for permission, audio, and speech-recognition failures.
-
-### Cross-device voice experience: verification required
-
-The longer-term experience is to use a mobile phone as the microphone while the laptop plays responses through its speakers. A QR-based pairing flow and secure realtime session would be needed.
-
-**Do not assume cross-device pairing is complete.** The latest development report confirms a desktop voice-panel update and sample command behavior, but does not establish that mobile-to-laptop QR pairing, realtime audio transport, interruption handling, or a persistent wake-word listener has been fully implemented and tested.
-
-A production cross-device implementation should include:
-
-- Short-lived, single-use pairing tokens.
-- Authenticated session ownership and role checks.
-- Encrypted WebSocket transport (`wss://`) outside local development.
-- Explicit microphone permission and a visible recording indicator.
-- Session expiry, disconnect handling, and rate limiting.
-- No API keys or privileged credentials in browser/mobile code.
-- Server-side authorization for every business-data lookup and action.
-
-### Voice assistant security note
-
-A development fallback has been reported to query PostgreSQL tables directly for selected voice-search intents. Direct database access from the AI/voice service can bypass Django authentication, role checks, and object-level permissions if it is not carefully constrained.
-
-For production, route business-data operations through authorized Django APIs or a shared authorization-enforcing service. If direct database access is temporarily retained for local development, keep it read-only, parameterized, restricted to the minimum required records, and unavailable to untrusted clients. Parameterized SQL helps prevent injection; it does **not** replace authorization.
-
-### Voice assistant verification checklist
-
-- [ ] Activate the assistant and confirm the welcome message is audible.
-- [ ] Grant microphone permission and confirm the UI visibly indicates capture.
-- [ ] Say `Open employees` and verify actual navigation.
-- [ ] Say `Search for Rahul` and verify results respect the signed-in user's permissions.
-- [ ] Test an unauthorized query and confirm the server rejects it.
-- [ ] Test behavior when Gemini is rate-limited or unavailable.
-- [ ] Confirm the assistant does not claim an action succeeded when it failed.
-- [ ] Confirm microphone capture stops when the user closes/stops the assistant.
-- [ ] Test mobile-to-laptop pairing separately before documenting it as supported.
+Keep the API key server-side. After changing environment configuration, restart the FastAPI process and verify the key without printing it.
 
 ---
 
-## 🧩 Latest development updates
+## 🎙️ Voice assistant
 
-### Django Admin experience
+Voice-assistant-related frontend and backend files are present in the project. The feature is still subject to end-to-end verification.
 
-The latest development work includes an Unfold-based admin UI update, a custom dashboard, and corrections to display-header handling. The goal is a cleaner administrative experience while retaining Django's server-side admin permissions.
+The source tree identified voice-related components and services, including:
 
-### Workspace experience
+- A frontend voice assistant component.
+- A voice assistant panel and waveform component.
+- Frontend voice service and type definitions.
+- Backend voice-agent and voice-agent-service modules.
 
-The main workspace has been updated with a more modern responsive shell, including navigation and header layout improvements. Lucide React is used for consistent iconography in the frontend.
+### Intended experience
 
-### Database development configuration
+The voice assistant is intended to help users interact with permitted workspace features through speech, such as navigating to a module or searching enterprise records.
 
-The project has included a SQLite fallback for development while PostgreSQL remains the intended primary database for the full enterprise setup. Confirm the active database from the current Django settings and environment before running migrations or tests. Switching database engines does not automatically migrate existing data.
+Example command ideas:
 
-### Gemini availability and fallback behavior
+| Example phrase | Intended action |
+|---|---|
+| `Open employees` | Navigate to the employee page |
+| `Open projects` | Navigate to the projects page |
+| `Search for Rahul` | Search records within the user's permitted scope |
+| `Show my pending tasks` | Retrieve the signed-in user's pending tasks |
 
-Gemini-powered responses depend on provider availability, model access, API configuration, and quota. A reported `429 RESOURCE_EXHAUSTED` error means the provider rejected a request due to quota/rate limits. The local fallback may handle only explicitly supported intents; it is not a replacement for full Gemini conversation capability.
+These examples describe intended interactions. Confirm each command against the current intent parser, registered actions, API integration, and permissions before advertising it as supported.
 
+### Voice verification checklist
 
-## 🔌 Service endpoints
+- [ ] Assistant opens and closes correctly.
+- [ ] Browser microphone permission is requested explicitly.
+- [ ] Recording state is visible to the user.
+- [ ] User can stop microphone capture.
+- [ ] Speech recognition works in supported browsers.
+- [ ] Speech output works after a user interaction.
+- [ ] Commands navigate to real routes.
+- [ ] Search results use authenticated backend APIs.
+- [ ] Unauthorized requests are rejected.
+- [ ] Gemini quota/provider failures are handled without false success messages.
+- [ ] Audio is not captured in the background without clear user action.
 
-The following are **known local service addresses**, not a complete endpoint contract.
+### Voice security
 
-| Service         | Address                        | Purpose                          |
-| --------------- | ------------------------------ | -------------------------------- |
-| Django          | `http://127.0.0.1:8000`        | Core API                         |
-| Django Admin    | `http://127.0.0.1:8000/admin/` | Administrative interface         |
-| FastAPI docs    | `http://127.0.0.1:8001/docs`   | Interactive AI API documentation |
-| Realtime health | `http://127.0.0.1:3001/health` | Realtime health if configured    |
-| Frontend        | `http://localhost:3000`        | Web application                  |
+Business-data lookups must use the same authorization rules as normal workspace APIs. Do not rely on frontend role checks or a voice-specific shortcut to access private records.
 
-### Endpoint documentation rules
+If a development fallback queries PostgreSQL directly, review it carefully: direct database access can bypass Django permissions and object-level authorization. Prefer authorized Django API operations or a shared service that enforces the same policy.
 
-- Use Django URL configuration and FastAPI route definitions as the source of truth.
-- Document HTTP method, path, authentication, permissions, request schema, response schema, and common errors.
-- Include examples with fake data only.
-- Do not publish access tokens or real customer information.
-- Keep OpenAPI documentation aligned with the implementation.
-
-FastAPI's `/docs` page is the preferred way to inspect its current registered routes.
+Cross-device mobile-to-laptop pairing, QR pairing, continuous listening, and realtime audio transport should not be described as supported unless the full workflow has been implemented and tested.
 
 ---
 
-## 🧪 Testing & verification
+## ⚡ Realtime service
 
-Run checks in small steps and record the actual results.
+The repository contains a Node.js realtime service with Express and Socket.IO dependencies.
 
-### Django checks
+### Responsibilities
+
+The realtime service is intended to provide event delivery for workspace experiences such as notifications and collaboration.
+
+### Production requirements
+
+- Authenticate Socket.IO connections.
+- Authorize room joins and subscriptions.
+- Scope events to the correct user, team, or organization.
+- Do not broadcast private business records to all connected clients.
+- Validate event payloads.
+- Apply rate limits where appropriate.
+- Handle disconnects and reconnects.
+- Avoid trusting client-supplied user IDs or role names.
+- Test unauthorized room joins and event subscriptions.
+
+The presence of Socket.IO dependencies does not prove that all event types, rooms, or authorization flows are complete. Verify the current realtime server implementation before documenting specific events as available.
+
+---
+
+## 🖥️ Frontend and workspace
+
+The frontend uses Next.js, React, TypeScript, and Tailwind CSS according to the inspected package manifest.
+
+### Frontend responsibilities
+
+- Render the workspace and navigation.
+- Provide forms and data tables for business modules.
+- Call backend APIs through configured service clients.
+- Display validation and permission errors.
+- Show loading, empty, and error states.
+- Provide responsive layouts.
+- Present AI and voice interactions without bypassing backend authorization.
+
+### UI quality checklist
+
+- [ ] Desktop and mobile layouts are usable.
+- [ ] Sidebar and navigation work at supported breakpoints.
+- [ ] Light/dark theme behavior is consistent where implemented.
+- [ ] Keyboard focus is visible.
+- [ ] Forms validate inputs and display server errors.
+- [ ] Tables handle loading, empty, and error states.
+- [ ] Destructive actions require confirmation.
+- [ ] Buttons and links perform their stated actions.
+- [ ] Dashboard metrics come from real API responses.
+- [ ] No demo or mock values are presented as live business data.
+
+Do not list screens, charts, or workflows as complete solely because a design or component exists. Verify each screen against its API integration.
+
+---
+
+## 🛡️ Security and known gaps
+
+The following findings are based on the Django settings, models, serializers, views, and routes inspected during the audit.
+
+### Current configuration
+
+| Area | Inspected configuration |
+|---|---|
+| Django secret | Environment variable with a development fallback |
+| Debug mode | Defaults to `True` |
+| Allowed hosts | Environment-driven; local defaults |
+| DRF authentication | SimpleJWT |
+| Default DRF permission | `IsAuthenticated` |
+| Access-token lifetime | 30 minutes |
+| Refresh-token lifetime | 7 days |
+| Refresh rotation | Disabled |
+| Token blacklist | App installed |
+| CORS | Environment-driven allowed origins |
+| Password validation | Django similarity, minimum length, common password and numeric password validators |
+| Custom user | `nexora_accounts.User` |
+
+### Priority security work
+
+1. **Production secret management:** Remove reliance on the development `SECRET_KEY` fallback in production. Fail startup if a production secret is missing.
+2. **Debug mode:** Explicitly set `DJANGO_DEBUG=False` in production.
+3. **Role authorization:** Add and test role-specific permissions for sensitive business operations. A role field alone is not authorization.
+4. **Object-level access:** Restrict employee, customer, project, task, support-ticket, and document records to the correct user/team scope.
+5. **Document uploads:** Add file size, extension, MIME/content validation, safe storage, and download authorization.
+6. **Document ownership:** Review whether uploader and visibility fields can be changed through update requests.
+7. **Ticket numbering:** The current ticket number is based on the latest record ID. Concurrent creation can cause collisions; use a database-safe sequence or retry-safe generation strategy.
+8. **Cross-field validation:** Harden contract date validation for partial updates and test all update combinations.
+9. **Refresh-token policy:** Decide whether refresh-token rotation and blacklist behavior should be enabled, then test logout and refresh invalidation.
+10. **CORS and hosts:** Restrict allowed origins and hosts to the real deployment environment.
+11. **Audit logging:** Record sensitive changes such as role updates, account deactivation, document access, and administrative operations.
+12. **Realtime authorization:** Verify authentication and authorization for every room and event.
+
+### Additional model/serializer observations
+
+- `ProjectSerializer` validates progress between 0 and 100, and requires 100% progress for completed projects.
+- The model itself does not show a database constraint enforcing the progress upper bound.
+- Customer NPS is validated in the serializer, not by a database constraint in the inspected model.
+- The document model records file size and extension, but file type and maximum upload size validation were not visible in the inspected serializer/model code.
+- Support-ticket resolution sets a timestamp when resolving/closing; reopening behavior should be explicitly defined and tested.
+- The separate `documents` directory was not listed in `INSTALLED_APPS` in the inspected settings. Confirm whether it is legacy, a service package, or intended to become an installed app.
+
+These are review findings and recommended fixes, not a claim that every issue has already caused a production incident.
+
+---
+
+## 🧪 Testing and verification
+
+Run checks from the correct service directory and Python environment. Record actual output; do not describe a test as passing until it has run successfully.
+
+### Django
+
+From the repository root:
 
 ```powershell
-python backend/django/manage.py check
-python backend/django/manage.py showmigrations
-python backend/django/manage.py migrate --check
+.\.venv\Scripts\Activate.ps1
+cd backend\django
+python manage.py check
+python manage.py showmigrations
+python manage.py migrate --check
+python manage.py test
 ```
 
-Run the project's test suite if configured:
+### FastAPI
+
+From the repository root:
 
 ```powershell
-python backend/django/manage.py test
-```
-
-### FastAPI checks
-
-With the correct environment activated:
-
-```powershell
+.\.venv\Scripts\Activate.ps1
 python -m compileall backend/fastapi/app
-uvicorn app.main:app --app-dir backend/fastapi --port 8001
+cd backend\fastapi
+uvicorn app.main:app --port 8001
 ```
 
-In a separate terminal, inspect `http://127.0.0.1:8001/docs` and run the project's actual tests if present.
+Open `http://127.0.0.1:8001/docs` and test the registered routes with non-sensitive sample data.
 
-### Frontend checks
-
-From `frontend/`, inspect the scripts in `package.json`. Common scripts, only if defined, include:
+### Frontend
 
 ```powershell
+cd D:\NEXORA\frontend
 npm run lint
 npm run build
 ```
 
-### Realtime checks
+Run only scripts that exist in the current `package.json`. If a script fails because of a framework-version mismatch, inspect the installed version and script definition before changing dependencies.
 
-From `services/realtime/`, inspect the scripts in `package.json` and run the relevant tests and health checks.
-
-### Integration verification
-
-- [ ] PostgreSQL is reachable.
-- [ ] Redis/MongoDB are reachable where required.
-- [ ] Django checks and migrations pass.
-- [ ] Login, refresh, logout, and current-user flows work.
-- [ ] Unauthorized and forbidden requests are rejected.
-- [ ] FastAPI health and document extraction work.
-- [ ] Embedding dimension matches the Qdrant collection.
-- [ ] Retrieval returns relevant authorized context.
-- [ ] Gemini errors are handled safely.
-- [ ] Frontend API URLs are correct.
-- [ ] Realtime events require valid authorization.
-- [ ] Frontend lint/build checks pass.
-- [ ] Mobile and desktop layouts are usable.
-- [ ] Django Admin loads and its custom dashboard displays correctly.
-- [ ] Workspace navigation and responsive header work at desktop and mobile widths.
-- [ ] Voice welcome audio works after explicit user interaction.
-- [ ] Microphone capture and stop behavior are verified separately from speech output.
-- [ ] Voice search enforces the same authorization rules as normal workspace APIs.
-- [ ] Cross-device voice pairing is marked unsupported until end-to-end testing passes.
-- [ ] No secrets are tracked by Git.
-
-A command being available is not proof that the project passes it. Record real outputs and fix failures before declaring the feature complete.
-
----
-
-## 🛣️ Implementation roadmap
-
-### Phase 1 — Audit and stabilize
-
-- Inspect Git status and preserve current changes.
-- Review the README, manifests, environment examples, and setup scripts.
-- Inspect Django models, serializers, views, permissions, and routes.
-- Inspect FastAPI routes, services, schemas, and settings.
-- Inspect frontend layouts, routes, API client, and authentication state.
-- Inspect realtime service and Docker Compose.
-- Run existing checks and record verified functionality.
-
-### Phase 2 — UI foundation
-
-- Define typography, colors, spacing, borders, and theme tokens.
-- Standardize the app shell, sidebar, top bar, and page headings.
-- Build reusable tables, cards, forms, dialogs, filters, and status components.
-- Implement responsive layouts and dark/light mode.
-- Add meaningful loading, empty, error, and success states.
-
-### Phase 3 — Authentication and authorization
-
-- Verify login, logout, and refresh behavior.
-- Verify role-aware navigation and protected routes.
-- Test backend permissions for each role.
-- Review object-level and document-level access.
-- Ensure token and session handling is safe.
-
-### Phase 4 — Admin Console
-
-- Organization overview.
-- User management.
-- Department management.
-- Project/task oversight.
-- Audit logs.
-- Service health and AI indexing status.
-
-### Phase 5 — Main Workspace
-
-- Personal dashboard.
-- Projects and tasks.
-- Customers and support tickets.
-- Documents.
-- Activity feed and notifications.
-
-### Phase 6 — AI intelligence
-
-- Document upload and extraction.
-- Indexing state and recovery.
-- Semantic search.
-- Grounded answers with source metadata.
-- Access-controlled retrieval.
-- Error handling and evaluation.
-
-### Phase 7 — Realtime and analytics
-
-- Authenticated Socket.IO connections.
-- Private rooms and authorized events.
-- Notifications and activity updates.
-- Data-backed analytics.
-- Auditable administrative changes.
-
-### Phase 8 — Production readiness
-
-- Automated tests.
-- Security and dependency review.
-- Docker configuration review.
-- Logging, metrics, and monitoring.
-- CI/CD and deployment documentation.
-- Backup, restore, and recovery planning.
-
----
-
-## 🧭 Step-by-step working instructions for VS Code
-
-Use this workflow whenever you continue development with a coding assistant.
-
-### Step 1: Inspect before editing
-
-Start at the project root:
+### Realtime service
 
 ```powershell
-cd D:\NEXORA
-git status --short
+cd D:\NEXORA\services\realtime
+npm run
 ```
 
-Inspect the relevant files and current setup before making changes.
+Inspect the available scripts, then run the relevant development, test, and health checks.
 
-### Step 2: Describe the feature and its boundaries
+### Integration checklist
 
-Identify:
+- [ ] Docker services start and report healthy.
+- [ ] PostgreSQL connection works.
+- [ ] Django system checks pass.
+- [ ] Migrations are consistent.
+- [ ] Login and JWT-protected requests work.
+- [ ] Unauthenticated requests are rejected by protected endpoints.
+- [ ] Role-restricted operations are tested for every role.
+- [ ] Object-level access prevents cross-user data exposure.
+- [ ] Document upload and download permissions are tested.
+- [ ] FastAPI starts and exposes the expected routes.
+- [ ] Embedding output dimension matches the Qdrant collection.
+- [ ] RAG retrieval returns relevant authorized context.
+- [ ] Gemini provider failures are handled safely.
+- [ ] Frontend lint and production build pass.
+- [ ] Realtime connections and room subscriptions enforce authorization.
+- [ ] Voice capture and stop behavior work in supported browsers.
+- [ ] No secrets are tracked by Git.
 
-- User story and expected behavior.
-- Which roles may access the feature.
-- Which API and data models are involved.
-- Which frontend pages and components are involved.
-- What existing behavior must not break.
+---
 
-### Step 3: Make one focused change
+## 🛣️ Roadmap
 
-- Avoid rewriting unrelated files.
-- Reuse existing components and services.
-- Do not invent API paths or database fields.
-- Do not upgrade packages without a reason.
-- Preserve local user changes.
+The roadmap below prioritizes reliability and security before adding more features.
 
-### Step 4: Verify the change
+### Phase 1 — Stabilize the foundation
 
-Run the relevant backend, frontend, or integration check. Capture the real result and fix errors before continuing.
+- [ ] Confirm the actual service startup commands.
+- [ ] Verify Docker Compose health.
+- [ ] Run Django, FastAPI, frontend, and realtime checks.
+- [ ] Remove development-only defaults from production configuration.
+- [ ] Document exact environment variables.
 
-### Step 5: Update documentation
+### Phase 2 — Authentication and authorization
 
-Update API contracts, setup steps, architecture notes, or environment examples when behavior changes.
+- [ ] Define a role-permission matrix.
+- [ ] Enforce permissions on all sensitive API operations.
+- [ ] Add object-level access checks.
+- [ ] Review token refresh and logout behavior.
+- [ ] Add authorization tests for each role.
 
-### Step 6: Report progress
+### Phase 3 — Business workflows
 
-For every development step, record:
+- [ ] Add pagination, filtering, and search where required.
+- [ ] Define project/task status transitions.
+- [ ] Harden ticket number generation.
+- [ ] Harden contract date and partial-update validation.
+- [ ] Add audit history for sensitive changes.
 
-1. **Goal**
-2. **Files inspected**
-3. **Files changed**
-4. **Commands run**
-5. **Expected result**
-6. **Actual result**
-7. **Known issues**
-8. **Next step**
+### Phase 4 — Documents and AI
 
-### Copy-and-use coding assistant prompt
+- [ ] Validate uploaded files.
+- [ ] Track indexing status and failures.
+- [ ] Enforce document permissions during retrieval.
+- [ ] Add source-grounded answer tests.
+- [ ] Handle provider quota and timeout errors.
+- [ ] Add evaluation for retrieval relevance.
 
-> You are helping me develop NEXORA, an existing AI-powered enterprise platform in `D:\NEXORA`. First inspect the repository, Git status, README, dependency manifests, environment examples, and the files related to my requested change. Preserve working features and all existing uncommitted changes. Do not guess endpoint paths, models, settings, or package versions. Explain your plan before editing, make one focused change at a time, run relevant checks, report actual results, and give beginner-friendly PowerShell commands. Never expose or commit secrets. Stop and explain an error before proceeding to unrelated work.
+### Phase 5 — Frontend and realtime
+
+- [ ] Verify all workspace screens against live APIs.
+- [ ] Add consistent loading, empty, and error states.
+- [ ] Test responsive behavior.
+- [ ] Authenticate realtime connections.
+- [ ] Authorize private rooms and event delivery.
+- [ ] Verify voice assistant actions and data access.
+
+### Phase 6 — Production readiness
+
+- [ ] Automated test suite and CI checks.
+- [ ] Dependency and security review.
+- [ ] Production Docker configuration.
+- [ ] Logging, metrics, and monitoring.
+- [ ] Backup and restore procedure.
+- [ ] Deployment and rollback documentation.
 
 ---
 
 ## 🧯 Troubleshooting
 
-### Docker services are not running
+### Docker engine is unavailable
 
 ```powershell
+docker version
 docker compose ps
-docker compose logs --tail 100 postgres
 ```
 
-Use the actual service name in the Compose file. Check Docker Desktop and service health before restarting or deleting volumes.
+Start Docker Desktop and confirm the Linux engine is running. Do not delete volumes as a first troubleshooting step.
 
 ### Django cannot connect to PostgreSQL
 
-- Verify the PostgreSQL container is running.
-- Confirm database host, port, database name, username, and password in the local configuration.
-- Remember that `localhost` inside a container means that container itself, not another Compose service.
-- Run Django's system check and inspect the error without printing secret values.
+- Check that the PostgreSQL Compose service is running.
+- Verify database name, user, password, host, and port.
+- When Django runs on Windows, the database host is usually the published localhost port.
+- When Django runs inside Compose, use the database service name.
+- Check the active `USE_SQLITE` setting.
+- Never print database passwords while debugging.
 
-### FastAPI imports fail
+### FastAPI cannot load an environment variable
 
-- Run commands from the expected project directory.
-- Activate the correct Python environment.
-- Confirm `backend/fastapi/requirements.txt` was installed.
-- Verify `app/main.py` exists and matches the configured `--app-dir`.
-- Check for dependency conflicts before reinstalling packages.
+- Confirm the expected variable name in the source.
+- Confirm which `.env` file the process loads.
+- Restart Uvicorn after changing environment values.
+- Check the active Python environment.
+- Never print API keys in logs or shared output.
 
-### Gemini API returns an invalid-key error
+### Gemini returns `429 RESOURCE_EXHAUSTED`
 
-- Confirm the variable name expected by the code.
-- Confirm the intended `.env` file is loaded by the FastAPI process.
-- Verify the key is valid and the provider API is enabled.
-- Restart the process after environment changes.
-- Do not paste the key into the terminal output you share.
+The provider has rejected the request because of quota or rate limits. Check the provider project, model access, billing/quota configuration, and retry policy. A local fallback only supports the intents explicitly implemented in that fallback.
 
 ### Qdrant dimension mismatch
 
-- Confirm the embedding model returns vectors with 384 dimensions.
-- Confirm the collection's configured vector size.
-- Check the model and collection configuration before changing or recreating a collection.
-- Preserve data and take a backup before destructive changes.
+- Confirm the embedding model.
+- Confirm that generated vectors have 384 dimensions.
+- Confirm the collection's vector configuration.
+- Do not delete or recreate collections without backing up data and verifying the migration plan.
 
-### Frontend cannot reach an API
+### Frontend cannot reach Django or FastAPI
 
-- Verify the frontend environment variable and base URL.
-- Confirm the backend service is running.
+- Check the frontend API base URL.
+- Confirm the backend is running.
 - Check CORS configuration.
-- Inspect browser network errors and backend logs.
-- Use the appropriate browser-accessible address; container-internal hostnames may not work in the browser.
+- Inspect browser network errors.
+- Remember that Docker-internal hostnames are not automatically reachable from the browser.
 
-### UI changes are not visible
+### A README command or path does not exist
 
-- Confirm the changed file is actually imported.
-- Check the relevant stylesheet and component hierarchy.
-- Restart the development server only when necessary.
-- Inspect browser console errors and build output.
-- Confirm the page is using the expected theme and layout.
-
-### A command or file in this README does not exist
-
-Treat the repository as authoritative. Inspect the actual scripts, route configuration, manifests, and filenames; update the README rather than inventing missing files.
+Inspect the current package scripts, Compose service names, Django URL configuration, and source tree. Update this README to match the code instead of creating guessed files or commands.
 
 ---
 
-## 📦 Data, backups, and development accounts
+## 🤝 Development workflow
 
-A source-code archive does not automatically include local PostgreSQL data, Docker volumes, tokens, or real passwords.
+1. Start from the repository root.
+2. Run `git status --short` and preserve local changes.
+3. Inspect the relevant source files before editing.
+4. Identify the expected behavior and authorization rules.
+5. Make one focused change at a time.
+6. Run the relevant tests and checks.
+7. Review the diff before committing.
+8. Update documentation when behavior or configuration changes.
 
-- Create a fresh local administrator using Django's `createsuperuser` command when needed.
-- Use test accounts with non-production credentials.
-- Back up local data before destructive database or vector-collection operations.
-- Keep local environment files out of shared archives.
-- Never assume a previous development database or its users exist on a new machine.
+### Coding assistant instructions
+
+When using a coding assistant, give it this project context:
+
+> You are working on the existing NEXORA repository. Inspect the current source code, Git status, package manifests, Python requirements, environment examples, and relevant tests before changing anything. Do not invent routes, model fields, package versions, or files. Preserve all existing user changes. Explain the proposed change, make a focused implementation, run the relevant checks, and report actual results. Enforce backend authorization for all business data. Never expose or commit secrets.
+
+---
+
+## 📦 Data and backups
+
+- A Git clone does not include local database contents or Docker volumes.
+- Create development users with Django's management commands.
+- Use fake customer and employee records for demos and tests.
+- Back up PostgreSQL and Qdrant data before destructive operations.
+- Keep credentials and private documents outside the repository.
+- Do not assume that local users, tokens, or uploaded documents exist on another machine.
 
 ---
 
@@ -1102,22 +1025,26 @@ A source-code archive does not automatically include local PostgreSQL data, Dock
 
 A feature is complete only when:
 
-- The UI is responsive and consistent with the design system.
-- Inputs are validated on the server.
+- The implementation exists in the source code.
+- The expected API or UI behavior has been verified.
+- Server-side validation is in place.
 - Authentication and authorization are enforced.
-- Data persists and follows the defined business rules.
-- Loading, empty, error, and success states are implemented.
-- Tests or documented verification steps pass.
-- Secrets are not committed or logged.
-- Documentation matches the actual code.
-- Existing functionality continues to work.
-- The feature is clearly marked as implemented, partial, or planned.
+- Data persists correctly.
+- Loading, empty, success, and error states are handled.
+- Relevant tests or repeatable verification steps pass.
+- No secrets are exposed.
+- Documentation matches the actual implementation.
+- Existing features continue to work.
 
-## 🌟 Final vision
+Use clear status labels in future documentation: **Implemented**, **Configured**, **Needs verification**, or **Planned**.
 
-NEXORA aims to become a unified enterprise workspace where authorized users manage operations, collaborate in realtime, access business information, and retrieve organizational knowledge through AI.
+---
 
-The goal is not only a visually impressive dashboard. It is a secure, maintainable, testable platform with clear service boundaries, reliable data flows, useful AI responses, and a polished user experience.
+## 🌟 Vision
+
+NEXORA aims to become a unified enterprise workspace where teams can manage operations, coordinate projects, work with organizational documents, and retrieve knowledge through secure AI-powered experiences.
+
+The goal is more than a visually polished dashboard: it is a maintainable, secure, testable platform with reliable data flows, clear service boundaries, and useful AI capabilities.
 
 <div align="center">
 
